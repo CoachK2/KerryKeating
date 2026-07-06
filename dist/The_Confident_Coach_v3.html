@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Confident Coach v3.0</title>
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c1c1c; --muted: #5a5a5a; --accent: #c8102e;
+  --card: #f6f6f6; --edge: #dddddd; --tipbg: #fdf3e0; --tipedge: #e0a422;
+  --goodbg: #eef4ee; --goodedge: #9ab89a; --navbg: #f2f2f2;
+}
+[data-theme="dark"] {
+  --bg: #14161a; --ink: #e8e8e8; --muted: #a5a5a5; --accent: #ff5a70;
+  --card: #1e2127; --edge: #33373f; --tipbg: #2a2416; --tipedge: #8a6a1e;
+  --goodbg: #1a2620; --goodedge: #3f5f47; --navbg: #191c21;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       background: var(--bg); color: var(--ink); }
+a { color: inherit; }
+.layout { display: flex; min-height: 100vh; }
+nav { width: 300px; flex: none; background: var(--navbg); border-right: 1px solid var(--edge);
+      padding: 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+nav .brand { font-weight: 800; letter-spacing: .3px; margin-bottom: 2px; }
+nav .vers { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+nav a { display: block; padding: 3px 6px; font-size: 13.5px; text-decoration: none;
+        border-radius: 5px; color: var(--ink); }
+nav a:hover { background: var(--card); }
+nav details { margin: 4px 0; }
+nav summary { cursor: pointer; font-weight: 700; font-size: 12.5px; color: var(--accent);
+              padding: 4px 2px; text-transform: uppercase; letter-spacing: .4px; }
+nav .fm { margin-bottom: 8px; }
+main { flex: 1; min-width: 0; padding: 32px clamp(18px, 6vw, 80px) 80px; max-width: 900px; }
+.kicker { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: 1px; }
+h1 { font-size: 40px; line-height: 1.15; margin: .2em 0; }
+h2 { font-size: 26px; margin: 1.4em 0 .4em; }
+h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .5px; margin: 1.6em 0 .5em; }
+.subtitle { color: var(--muted); font-size: 18px; }
+.usecase { color: var(--muted); }
+.tagline { color: var(--muted); font-size: 17px; margin-top: -6px; }
+.pnum { color: var(--accent); }
+.new { background: var(--accent); color: #fff; font-size: 10px; font-weight: 800;
+       border-radius: 4px; padding: 2px 6px; vertical-align: middle; letter-spacing: .5px; }
+section.part { margin-top: 64px; border-top: 3px solid var(--accent); padding-top: 18px; }
+article.prompt { border: 1px solid var(--edge); border-radius: 12px; padding: 22px 26px;
+                 margin: 26px 0; background: var(--bg); }
+.promptbox { position: relative; background: var(--card); border: 1px solid var(--edge);
+             border-radius: 8px; }
+.promptbox pre { margin: 0; padding: 16px 18px; white-space: pre-wrap; word-wrap: break-word;
+                 font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.copybtn { position: absolute; top: 10px; right: 10px; border: 1px solid var(--edge);
+           background: var(--bg); color: var(--ink); border-radius: 6px; padding: 5px 12px;
+           font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.copybtn:hover { border-color: var(--accent); color: var(--accent); }
+.tip { background: var(--tipbg); border: 1px solid var(--tipedge); border-radius: 8px;
+       padding: 12px 16px; margin-top: 18px; font-size: 14.5px; }
+.good { background: var(--goodbg); border: 1px solid var(--goodedge); border-radius: 8px;
+        padding: 12px 16px; font-size: 14.5px; }
+.qa-q { font-weight: 700; margin-bottom: 2px; }
+.qa-a { margin-top: 0; color: var(--muted); }
+ul { padding-left: 22px; }
+li { margin: 5px 0; }
+.toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px;
+           display: flex; gap: 10px; border-bottom: 1px solid var(--edge); }
+#search { flex: 1; max-width: 420px; padding: 9px 14px; font-size: 15px; color: var(--ink);
+          background: var(--card); border: 1px solid var(--edge); border-radius: 8px; }
+#theme { border: 1px solid var(--edge); background: var(--card); color: var(--ink);
+         border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; }
+.count { align-self: center; color: var(--muted); font-size: 13px; }
+.qr { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 26px; }
+.qr-cat h4 { color: var(--accent); margin: 14px 0 4px; text-transform: uppercase;
+             font-size: 12.5px; letter-spacing: .5px; }
+.qr-cat ul { list-style: none; padding: 0; margin: 0; }
+.qr-cat a { text-decoration: none; font-size: 14px; }
+.qr-cat a:hover { color: var(--accent); }
+.arrow { color: var(--accent); }
+.closing { text-align: center; margin-top: 90px; }
+.closing .big { font-size: 26px; font-weight: 800; margin: 40px 0; }
+.gap { height: 14px; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 60px;
+         border-top: 1px solid var(--edge); padding-top: 24px; }
+footer a { color: var(--accent); }
+.hidden { display: none !important; }
+#menu { display: none; }
+@media (max-width: 860px) {
+  nav { position: fixed; z-index: 10; transform: translateX(-100%); transition: transform .2s; }
+  nav.open { transform: none; }
+  #menu { display: inline-block; border: 1px solid var(--edge); background: var(--card);
+          color: var(--ink); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  h1 { font-size: 30px; }
+}
+@media print {
+  nav, .toolbar, .copybtn { display: none !important; }
+  article.prompt { break-inside: avoid-page; border: 1px solid #bbb; }
+  body { background: #fff; color: #000; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav id="nav">
+  <div class="brand">THE CONFIDENT COACH</div>
+  <div class="vers">v3.0 · Third Edition</div>
+  <div class="fm"><a href="#front-why">Why I Built This</a><a href="#front-whats-new">What's New in Version 3.0</a><a href="#front-setup">Getting Set up in 5 Minutes</a><a href="#front-make-work">How to Make These Prompts Work for You</a><a href="#front-sound-like-you">Setting up Your AI to Sound Like You</a><a href="#front-how-to-use">How to Use This Book</a></div>
+  <details open><summary>Part I · Coaching Philosophy and Culture</summary><a href="#prompt-core-philosophy">1. Core Philosophy Builder</a><a href="#prompt-season-letter">2. Season Philosophy Letter to Team</a><a href="#prompt-team-rules">3. Team Rules and Standards (Player-Driven)</a></details><details open><summary>Part II · Player Communication</summary><a href="#prompt-development-plan">4. Individual Player Development Plan</a><a href="#prompt-tough-conversation">5. Tough Conversation Framework</a><a href="#prompt-mid-season-check-in">6. Mid-Season Player Check-In <span class="new">NEW</span></a></details><details open><summary>Part III · Season Planning and Organization</summary><a href="#prompt-tryouts-cuts">7. Tryouts, Cuts, and Roster Decisions <span class="new">NEW</span></a><a href="#prompt-master-plan">8. Pre-Season Master Plan</a><a href="#prompt-practice-planning">9. Practice Planning Template</a></details><details open><summary>Part IV · Parent and External Communication</summary><a href="#prompt-parent-meeting">10. Pre-Season Parent Meeting Script</a><a href="#prompt-ad-communication">11. Communicating with Your AD and Administration <span class="new">NEW</span></a><a href="#prompt-recruiting">12. Recruiting Communication for College Coaches</a></details><details open><summary>Part V · Game Preparation and Scouting</summary><a href="#prompt-scouting-report">13. Opponent Scouting Report Builder</a><a href="#prompt-game-day-checklist">14. Game Day Preparation Checklist</a><a href="#prompt-timeout-framework">15. Timeout Strategy Framework</a></details><details open><summary>Part VI · Halftime and Post-game</summary><a href="#prompt-halftime">16. Halftime Speech and Adjustment Framework</a><a href="#prompt-post-game">17. Post-Game Immediate Response Framework</a><a href="#prompt-film-review">18. Film Review Session Framework</a></details><details open><summary>Part VII · Off-season Program Building</summary><a href="#prompt-off-season-plan">19. Off-Season Development Plan</a><a href="#prompt-summer-strategy">20. Summer Camp and Exposure Strategy</a></details><details open><summary>Part VIII · Team Building and Leadership</summary><a href="#prompt-team-bonding">21. Team Bonding Activities Library</a><a href="#prompt-captains">22. Captain and Leadership Structure Development</a></details><details open><summary>Part IX · Mental Training and Sports Psychology</summary><a href="#prompt-pre-game-mental">23. Pre-Game Mental Preparation Routine</a><a href="#prompt-mental-toughness">24. In-Game Mental Toughness Development</a></details><details open><summary>Part X · Media and Social Media</summary><a href="#prompt-social-media">25. Social Media and Program Brand Strategy</a><a href="#prompt-media-skills">26. Teaching Players Media and Interview Skills</a></details><details open><summary>Part XI · Difficult Personalities</summary><a href="#prompt-difficult-player">27. Difficult Player Personality Playbook</a><a href="#prompt-difficult-parent">28. Difficult Parent Management Playbook</a><a href="#prompt-injury-response">29. Injury Response and Return-to-Play Communication <span class="new">NEW</span></a></details><details open><summary>Part XII · Staff Management</summary><a href="#prompt-staff-management">30. Building and Managing Your Coaching Staff</a><a href="#prompt-program-alignment">31. Program Alignment Across Levels</a></details><details open><summary>Part XIII · Additional Coaching Tools</summary><a href="#prompt-fundraising">32. Fundraising and Booster Club Playbook <span class="new">NEW</span></a><a href="#prompt-season-evaluation">33. End-of-Season Program Evaluation</a><a href="#prompt-crisis-playbook">34. Season Crisis Playbook</a><a href="#prompt-legacy">35. Legacy and Program Building Beyond Wins</a></details>
+  <details open><summary>Back Matter</summary>
+    <a href="#quick-ref">Quick Reference Card</a>
+    <a href="#closing">Ready to Put This to Work</a>
+  </details>
+</nav>
+<main>
+<div class="toolbar">
+  <button id="menu" type="button">☰ Contents</button>
+  <input id="search" type="search" placeholder="Search prompts… (e.g. parent, timeout, tryouts)">
+  <span class="count" id="count"></span>
+  <button id="theme" type="button" title="Toggle dark mode">◐</button>
+</div>
+
+<header>
+  <div class="kicker">VERSION 3.0 · Third Edition</div>
+  <h1>The Confident Coach</h1>
+  <p class="subtitle">35 AI Prompts to Save Time, Get Organized, and Coach With Confidence</p>
+  <p class="subtitle">Built by Layup. A Row9 LLC Company.</p>
+</header>
+
+<section class="front" id="front-why"><div class="kicker">FRONT MATTER</div><h2>WHY I BUILT THIS</h2><p>I've spent years around coaches at every level.</p>
+<p>The high school coach might have the hardest job in the sport.</p>
+<p>You're teaching all day. You're managing multiple teams. You're answering parent emails at night. And you're expected to build culture, develop players, and win.</p>
+<p>Most coaches don't struggle because they lack knowledge. They struggle because they don't have time to organize it.</p>
+<p>You have standards in your head. You have practice plans in your head. You know what you want to say after a loss. You just don't always have the hours to structure it clearly.</p>
+<p>This book exists to shorten the gap between what you believe and what you execute.</p>
+<p>These prompts are not scripts. They are thinking tools. They help you clarify your philosophy, structure your communication, and respond intentionally instead of emotionally.</p>
+<p><b>Clarity builds confidence. Confidence builds leadership.</b><br>You are still the coach. This simply helps you think faster.</p></section><section class="front" id="front-whats-new"><div class="kicker">FRONT MATTER</div><h2>WHAT'S NEW IN VERSION 3.0</h2><p>If you bought an earlier version of The Confident Coach, this update is yours, free.</p>
+<p>Here's what we added based on what coaches told us they needed:</p>
+<ul><li><b>Five new prompts.</b> Tryouts and cuts. Mid-season player check-ins. Working with your AD. Injury communication. Fundraising and boosters. These are the situations coaches asked about most, and now each one has a playbook.</li><li><b>The Prompt Pack.</b> Every prompt in this book now also ships as a plain text file. Open the prompt_pack folder that came with your download, tap the prompt you need, and copy it straight from your phone. No more fighting a PDF for a clean copy-paste.</li><li><b>An interactive HTML edition.</b> Your download now includes the whole book as a single web page. Search every prompt, switch to dark mode for the bus ride home, and copy any prompt with one tap.</li><li><b>A printable quick reference card.</b> The lookup table in the back is now also a standalone one-page PDF. Print it and tape it inside your practice binder.</li><li><b>Clickable navigation.</b> The table of contents is now clickable and the PDF has bookmarks, so you can jump to any prompt from your phone or laptop sidebar.</li><li><b>Cleanup.</b> Fixed the remaining typos, version labels, and awkward line breaks inside the prompt boxes.</li></ul>
+<div class="tip"><b>COACH TIP:</b> If you're new to The Confident Coach, start with the setup guide on the next page. If you're a returning coach, skim this page, then jump straight to the five new prompts: 6, 7, 11, 29, and 32.</div></section><section class="front" id="front-setup"><div class="kicker">FRONT MATTER</div><h2>GETTING SET UP IN 5 MINUTES</h2><p>If you've never used AI before, this gets you running in five minutes. We'll cover three free tools: ChatGPT, Claude, and Gemini. You only need one. Pick whichever feels easiest and stick with it.</p>
+<h3>Which one should I pick?</h3>
+<p>Honestly, all three work fine for these prompts. If you want a quick recommendation: ChatGPT is the most well-known and easiest to start with. Claude tends to write in a more natural, less robotic voice (better for parent emails and team letters). Gemini works well if you already have a Google account. You can't go wrong.</p>
+<h3>OPTION 1: CHATGPT</h3>
+<ul><li><b>Step 1.</b> Go to chatgpt.com in your phone or computer browser.</li><li><b>Step 2.</b> Sign up with your email or Google account. It's free. Skip the paid version for now.</li><li><b>Step 3.</b> Once you're in, you'll see a message box at the bottom of the screen. That's where you paste the prompts.</li><li><b>Step 4.</b> On your phone, download the ChatGPT app from the App Store or Google Play.</li></ul>
+<h3>OPTION 2: CLAUDE</h3>
+<ul><li><b>Step 1.</b> Go to claude.ai in your phone or computer browser.</li><li><b>Step 2.</b> Sign up with your email or Google login. The free tier works fine.</li><li><b>Step 3.</b> You'll see a message box asking how Claude can help. That's where you paste.</li><li><b>Step 4.</b> Mobile: search Claude in the App Store or Google Play.</li></ul>
+<h3>OPTION 3: GEMINI</h3>
+<ul><li><b>Step 1.</b> Go to gemini.google.com in your browser.</li><li><b>Step 2.</b> Sign in with your Google account. If you have Gmail, you already have this.</li><li><b>Step 3.</b> The message box is at the bottom. Paste your prompt there.</li><li><b>Step 4.</b> Built into the Google app on Android. On iPhone, search Google Gemini in the App Store.</li></ul>
+<h3>THE BASIC WORKFLOW</h3>
+<p>Every prompt in this book works the same way. Once you have your tool open:</p>
+<ul><li><b>1.</b> Open the prompt in this book or in the prompt_pack folder on your phone or laptop.</li><li><b>2.</b> Copy the prompt text.</li><li><b>3.</b> Paste it into ChatGPT, Claude, or Gemini.</li><li><b>4.</b> Replace the [bracketed text] with your actual details before pressing send.</li><li><b>5.</b> Read what comes back. If it's good, save it. If it's not, ask the AI to refine it.</li></ul>
+<div class="tip"><b>COACH TIP:</b> Don't worry about getting the brackets perfect the first time. Type whatever you have. The AI is good at working with messy input. Your details, even rough ones, are always better than leaving them blank.</div>
+<h3>QUICK ANSWERS TO COMMON QUESTIONS</h3>
+<p class="qa-q">Do I need to pay for the paid version?</p><p class="qa-a">No. The free version of any of these tools works for every prompt in this book.</p>
+<p class="qa-q">Will the AI remember what I told it last time?</p><p class="qa-a">Inside the same chat, yes. If you start a new chat, no. That's why we recommend keeping one long-running chat for your coaching, so the AI builds context over time.</p>
+<p class="qa-q">Is this safe to use? Should I be worried about privacy?</p><p class="qa-a">Don't paste anything you wouldn't want a coworker to read. No private health info, no full names of minors with sensitive details. Use first names or initials when in doubt.</p>
+<p class="qa-q">What if the response is wrong or weird?</p><p class="qa-a">Just tell the AI. Type something like "That's too long, give me a shorter version" or "That doesn't sound like a coach, make it more direct." It will fix it.</p>
+<p class="qa-q">How long does each prompt take?</p><p class="qa-a">Most prompts give you a usable response in 30 seconds. Refining it takes another minute or two.</p></section><section class="front" id="front-make-work"><div class="kicker">FRONT MATTER</div><h2>HOW TO MAKE THESE PROMPTS WORK FOR YOU</h2><p>Most coaches who download a prompt book use it once, get a generic answer, and never go back. Here's how to make sure that's not you.</p>
+<h3>WHAT GOOD OUTPUT LOOKS LIKE</h3>
+<p>A good response from any of these prompts has three things:</p>
+<ul><li><b>It sounds like you, not a robot.</b> If it uses words you'd never say ("synergy," "unlock potential," "holistic approach"), it's not done.</li><li><b>It's specific to your situation.</b> If it could be sent to any coach in the country, you didn't put enough in the brackets. Generic in, generic out.</li><li><b>It's actionable.</b> You should be able to use it tomorrow. If it's full of vague ideas, ask for more concrete.</li></ul>
+<h3>THE ITERATION LOOP</h3>
+<p>The first response is rarely the final one. That's normal. Real value comes from the back and forth. Here are the lines that fix almost any bad output:</p>
+<ul><li><b>If it's too generic:</b> "Make this more specific to my situation. Reference [the detail you want emphasized] more directly."</li><li><b>If it's too long:</b> "Cut this in half. Keep only the most important parts."</li><li><b>If it doesn't sound like you:</b> "Rewrite this in a more direct, no-fluff voice. Like a coach talking, not a consultant writing."</li><li><b>If you want options:</b> "Give me three different versions: one direct, one more empathetic, one shorter."</li><li><b>If something is missing:</b> "You missed [topic]. Add a section on that."</li><li><b>If you want it deeper:</b> "Go deeper on [section]. I need more detail and concrete examples."</li></ul>
+<h3>WHEN TO START A NEW CHAT</h3>
+<p>Inside one chat, the AI remembers what you've told it. That's good when you want it to keep your philosophy in mind across multiple prompts. But it's bad when threads get cluttered or the AI starts confusing different topics.</p>
+<p>Start a new chat when:</p>
+<ul><li>You're switching topics completely (going from a parent email to a practice plan).</li><li>The AI starts giving worse answers or repeating itself.</li><li>You want a fresh take without prior context influencing the response.</li></ul>
+<h3>BUILD YOUR LIBRARY</h3>
+<p>When you get a great response, save it. The best coaches who use this book treat it like a personal playbook that gets stronger every season.</p>
+<p>What to save:</p>
+<ul><li>Your final coaching philosophy (Prompt 1). Reference this in every other prompt.</li><li>Your team rules and standards (Prompt 3). Print and post.</li><li>Your pre-season parent meeting agenda (Prompt 10). Use it every season.</li><li>Your tough conversation framework with player names (Prompt 5).</li><li>Your scouting report template (Prompt 13).</li></ul>
+<p>Save them in a Google Doc, Notes app, or notebook. Whatever you'll actually open again.</p>
+<div class="tip"><b>COACH TIP:</b> Start with Prompt 1 (Core Philosophy Builder) before anything else. Save the output. Then when you use any other prompt, paste your philosophy at the top so the AI keeps your voice and values consistent across everything you do.</div></section><section class="front" id="front-sound-like-you"><div class="kicker">FRONT MATTER</div><h2>SETTING UP YOUR AI TO SOUND LIKE YOU</h2><p>The biggest reason AI output sounds robotic is that the tool doesn't know who you are. Every tool has a settings area where you can tell it once, then it remembers across every chat. Five minutes here saves you hours of "make it sound more like me" later.</p>
+<h3>THE STARTER TEMPLATE</h3>
+<p>Copy this and paste it into the settings area of whichever tool you use. Edit the bracketed parts. This is the foundation. You can always add more later.</p>
+<div class="promptbox"><button class="copybtn" data-target="starter-template" type="button">Copy</button><pre>I am a basketball coach. I run [varsity, JV, freshman, etc.] at [school name or just &quot;a public high school&quot;]. I&#x27;ve been coaching for [X years].
+
+When you write things for me:
+- Write in a direct, no-fluff voice. Like a coach talking, not a consultant writing.
+- Use short sentences. Avoid corporate words like &quot;synergy,&quot; &quot;unlock,&quot; &quot;holistic.&quot;
+- Don&#x27;t use em dashes. Use periods or commas instead.
+- Don&#x27;t start sentences with &quot;As a coach&quot; or &quot;In the world of basketball.&quot;
+- When I ask for a letter, email, or speech, sound like a person, not a template.
+- If something I ask for is unclear, ask me a question instead of guessing.
+
+My coaching philosophy: [paste your output from the Core Philosophy Builder prompt here once you&#x27;ve done it]
+
+Topics I&#x27;ll ask about most: practice planning, parent communication, player development, game prep, halftime talks, post-game responses, team culture, and off-season planning.</pre><template id="starter-template">I am a basketball coach. I run [varsity, JV, freshman, etc.] at [school name or just &quot;a public high school&quot;]. I&#x27;ve been coaching for [X years].
+
+When you write things for me:
+- Write in a direct, no-fluff voice. Like a coach talking, not a consultant writing.
+- Use short sentences. Avoid corporate words like &quot;synergy,&quot; &quot;unlock,&quot; &quot;holistic.&quot;
+- Don&#x27;t use em dashes. Use periods or commas instead.
+- Don&#x27;t start sentences with &quot;As a coach&quot; or &quot;In the world of basketball.&quot;
+- When I ask for a letter, email, or speech, sound like a person, not a template.
+- If something I ask for is unclear, ask me a question instead of guessing.
+
+My coaching philosophy: [paste your output from the Core Philosophy Builder prompt here once you&#x27;ve done it]
+
+Topics I&#x27;ll ask about most: practice planning, parent communication, player development, game prep, halftime talks, post-game responses, team culture, and off-season planning.</template></div>
+<div class="tip"><b>COACH TIP:</b> You don't have to fill in your philosophy on day one. Use the template without it, then come back and update after you've run Prompt 1. Each update makes every future response sharper.</div>
+<h3>CHATGPT: CUSTOM INSTRUCTIONS</h3>
+<ul><li><b>Step 1.</b> Open Settings from your profile menu (your name or initials).</li><li><b>Step 2.</b> Look for Personalization or Customize ChatGPT. The name moves around between versions, but it's always in Settings.</li><li><b>Step 3.</b> You'll see a box asking what ChatGPT should know about you. Paste the starter template there.</li><li><b>Step 4.</b> In the box asking how ChatGPT should respond, paste: "Match my voice. Direct, no-fluff, no em dashes, no corporate words. Ask me a question if anything is unclear instead of guessing."</li><li><b>Step 5.</b> Save. Every new chat starts with this context.</li></ul>
+<p><b>What this changes:</b> Every new chat already knows you're a coach, knows your style preferences, and stops asking you to repeat context. You go straight to the work.</p>
+<h3>CLAUDE: USER PREFERENCES AND STYLES</h3>
+<ul><li><b>Step 1.</b> Open Settings from your profile menu, then go to your Profile.</li><li><b>Step 2.</b> Find the box asking what personal preferences Claude should consider in responses. Paste the starter template there.</li><li><b>Step 3.</b> Save and you're done. Claude will use this on every chat going forward.</li><li><b>Step 4.</b> Bonus: Claude has a feature called Styles. You can create a style called "Coach voice" with the same instructions and switch it on for any chat.</li></ul>
+<p><b>What this changes:</b> Claude already writes in a more natural voice than most tools. Adding your preferences makes it sharper and more personal to you.</p>
+<h3>GEMINI: SAVED INFO AND GEMS</h3>
+<ul><li><b>Step 1.</b> Open Gemini and find the Settings gear icon.</li><li><b>Step 2.</b> Look for Saved Info (sometimes called Personalization or About you). Paste the starter template there.</li><li><b>Step 3.</b> Save. Gemini will use this on every conversation going forward.</li><li><b>Step 4.</b> Bonus: Gemini has a feature called Gems (custom assistants). You can create a Gem named "Coach" with the starter template as the instructions.</li></ul>
+<p><b>What this changes:</b> Gemini will stop giving you the generic "corporate AI" response and start sounding more like a tool that knows your job.</p>
+<h3>WHAT TO DO AND NOT DO IN ANY TOOL</h3>
+<p>Do this:</p>
+<ul><li>Tell the tool you're a coach. Specify the level (varsity, JV, freshman, youth).</li><li>Tell it the voice you want. Direct, plain, short sentences.</li><li>List the words you don't want it to use. (Mine: synergy, unlock, holistic, leverage.)</li><li>Update your settings after you've finished Prompt 1. Paste your philosophy in.</li><li>Re-paste your philosophy at the top of any prompt where it really matters.</li></ul>
+<p>Don't do this:</p>
+<ul><li>Don't put player names, addresses, or sensitive personal info in your settings. Settings are saved across every chat. Use roles, not names. ("My PG" not "Tyler.")</li><li>Don't put your school's full name in if you'd rather stay private.</li><li>Don't add 50 instructions. Start with the template. Add more only when you notice the AI consistently getting one thing wrong.</li><li>Don't expect the settings to do everything. Settings just remove the repeat work.</li></ul>
+<div class="tip"><b>COACH TIP:</b> Once your settings are dialed in, the AI sounds like you almost immediately on every new chat. The coaches who skip this step keep wondering why their prompts "don't work as well." The settings ARE the difference.</div></section><section class="front" id="front-how-to-use"><div class="kicker">FRONT MATTER</div><h2>HOW TO USE THIS BOOK</h2><p>This playbook contains 35 ready-to-use prompts designed for basketball coaches. Each one is a template. Copy it, fill in your details, paste it into ChatGPT, Claude, or Gemini, and get personalized output for your program.</p>
+<h3>HOW EACH PROMPT IS BUILT</h3>
+<ul><li><b>Use Case</b> When and why to reach for this prompt.</li><li><b>Why This Matters</b> What problem this is solving and what's at stake if you skip it.</li><li><b>The Prompt</b> Copy-paste ready. Brackets are where you fill in your details.</li><li><b>What Good Output Looks Like</b> A short example so you know if you got a usable response.</li><li><b>How to Iterate</b> What to say if the first answer isn't there yet.</li><li><b>Coach Tip</b> One sharp piece of advice to make this prompt work harder.</li></ul>
+<h3>WHO THIS IS FOR</h3>
+<p>This was built with the high school basketball coach in mind. The coach who's teaching all day, managing multiple levels, and answering parent emails at night.</p>
+<p>But the prompts work for any basketball coach at any level. Youth, AAU, college assistants, and head coaches at any level will find these useful. The brackets let you customize for your situation, whether you're coaching 8-year-olds or first-year college players.</p>
+<h3>THE [BRACKETS] ARE FOR YOU</h3>
+<p>Throughout each prompt, you'll see sections in [brackets]. These are the most important parts. They're where YOU show up. Your context, your players, your experience, your voice.</p>
+<p>AI is your assistant, not your replacement. The more of yourself you put into the brackets, the more the output sounds like you, not a robot. Your team needs to hear their coach, not a generic template.</p>
+<div class="tip"><b>COACH TIP:</b> You are still the coach. AI helps you organize your thoughts, structure your message, and save time. But the philosophy, the relationships, and the voice are yours. Every bracket is a chance to make sure it stays that way.</div></section>
+
+<section class="part" id="part-I"><div class="kicker">PART I</div><h2>COACHING PHILOSOPHY AND CULTURE</h2><p class="tagline">Define what you stand for and build it into everything</p></section><article class="prompt" id="prompt-core-philosophy" data-search="core philosophy builder define your non-negotiables and what you stand for as a coach. your coaching philosophy is the foundation of everything else. it guides decisions in practice, in games, in player conversations, and in moments of adversity. if you don&#x27;t define it, every other prompt in this book gives you generic output. if you do define it, every other prompt becomes ten times sharper because the ai knows what you stand for. i am a basketball coach building my coaching philosophy.
+i want it to be clear, memorable, and guide every decision i make.
+
+help me define:
+
+core values (3-5 pillars):
+what matters most to me as a coach? for each value, define:
+- what it means in basketball terms
+- what it looks like in practice
+- what it looks like in games
+- how i measure it
+- how i reinforce it
+
+non-negotiables:
+what behaviors or attitudes will not be tolerated on my team?
+
+promises to players:
+what can every player expect from me as their coach?
+
+my coaching identity:
+complete this: my teams are known for...
+
+current thoughts:
+[share what you value, what frustrates you, what you want your legacy to be]"><h2><span class="pnum">1.</span> Core Philosophy Builder</h2><p class="usecase"><b>Use Case:</b> Define your non-negotiables and what you stand for as a coach.</p><h3>Why This Matters</h3><p>Your coaching philosophy is the foundation of everything else. It guides decisions in practice, in games, in player conversations, and in moments of adversity. If you don't define it, every other prompt in this book gives you generic output. If you do define it, every other prompt becomes ten times sharper because the AI knows what you stand for.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-core-philosophy" type="button">Copy</button><pre>I am a basketball coach building my coaching philosophy.
+I want it to be clear, memorable, and guide every decision I make.
+
+Help me define:
+
+CORE VALUES (3-5 pillars):
+What matters most to me as a coach? For each value, define:
+- What it means in basketball terms
+- What it looks like in practice
+- What it looks like in games
+- How I measure it
+- How I reinforce it
+
+NON-NEGOTIABLES:
+What behaviors or attitudes will not be tolerated on my team?
+
+PROMISES TO PLAYERS:
+What can every player expect from me as their coach?
+
+MY COACHING IDENTITY:
+Complete this: My teams are known for...
+
+Current thoughts:
+[Share what you value, what frustrates you, what you want your legacy to be]</pre><template id="tpl-core-philosophy">I am a basketball coach building my coaching philosophy.
+I want it to be clear, memorable, and guide every decision I make.
+
+Help me define:
+
+CORE VALUES (3-5 pillars):
+What matters most to me as a coach? For each value, define:
+- What it means in basketball terms
+- What it looks like in practice
+- What it looks like in games
+- How I measure it
+- How I reinforce it
+
+NON-NEGOTIABLES:
+What behaviors or attitudes will not be tolerated on my team?
+
+PROMISES TO PLAYERS:
+What can every player expect from me as their coach?
+
+MY COACHING IDENTITY:
+Complete this: My teams are known for...
+
+Current thoughts:
+[Share what you value, what frustrates you, what you want your legacy to be]</template></div><h3>What Good Output Looks Like</h3><div class="good">You should walk away with 3 to 5 clear pillars that you could explain to a player in one sentence each. Something like: Coachability, meaning can you take feedback and apply it the next rep, not the next week. If your pillars feel vague ("hard work," "teamwork," "effort"), push the AI to make them specific to your program.</div><h3>How to Iterate</h3><p><b>If the pillars feel like every other coach's:</b> &ldquo;These pillars sound generic. Make them more specific to what makes my program different.&rdquo;</p><p><b>If the language is too corporate:</b> &ldquo;Rewrite this in plain coach language. Like I'd actually say it in a huddle.&rdquo;</p><p><b>If you want a tagline version:</b> &ldquo;Now give me a one-line summary of my philosophy that I could put on a shirt.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Once you build your philosophy, save the output. Paste it at the top of every other prompt in this book. That's how the AI keeps your voice consistent across everything.</div></article><article class="prompt" id="prompt-season-letter" data-search="season philosophy letter to team first team meeting. set the tone, expectations, and culture for the year. your first team meeting sets the temperature for the whole season. a clear letter does three things: tells players who you are as a coach, tells them who they need to be as a team, and creates a document you can both refer back to when things get hard in february. i am writing a letter to my basketball team for our first meeting.
+i want to set the tone for our season.
+
+help me write a letter that includes:
+
+who we are: our identity, what we will be known for, what makes us different
+
+what i expect:
+- practice standards
+- game day behavior
+- academic and classroom expectations
+- how we treat each other
+
+what you can expect from me:
+- how i will coach you
+- how i will support your growth
+- when i will be tough and when i will be supportive
+
+our goals: team goals and individual goals
+
+the challenge: end with a call to action. what are we committing to?
+
+my coaching style: [describe how you coach]
+our team context: [returning players, strengths, areas to grow]
+our program history: [where we have been, where we are going]"><h2><span class="pnum">2.</span> Season Philosophy Letter to Team</h2><p class="usecase"><b>Use Case:</b> First team meeting. Set the tone, expectations, and culture for the year.</p><h3>Why This Matters</h3><p>Your first team meeting sets the temperature for the whole season. A clear letter does three things: tells players who you are as a coach, tells them who they need to be as a team, and creates a document you can both refer back to when things get hard in February.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-season-letter" type="button">Copy</button><pre>I am writing a letter to my basketball team for our first meeting.
+I want to set the tone for our season.
+
+Help me write a letter that includes:
+
+WHO WE ARE: Our identity, what we will be known for, what makes us different
+
+WHAT I EXPECT:
+- Practice standards
+- Game day behavior
+- Academic and classroom expectations
+- How we treat each other
+
+WHAT YOU CAN EXPECT FROM ME:
+- How I will coach you
+- How I will support your growth
+- When I will be tough and when I will be supportive
+
+OUR GOALS: Team goals and individual goals
+
+THE CHALLENGE: End with a call to action. What are we committing to?
+
+My coaching style: [describe how you coach]
+Our team context: [returning players, strengths, areas to grow]
+Our program history: [where we have been, where we are going]</pre><template id="tpl-season-letter">I am writing a letter to my basketball team for our first meeting.
+I want to set the tone for our season.
+
+Help me write a letter that includes:
+
+WHO WE ARE: Our identity, what we will be known for, what makes us different
+
+WHAT I EXPECT:
+- Practice standards
+- Game day behavior
+- Academic and classroom expectations
+- How we treat each other
+
+WHAT YOU CAN EXPECT FROM ME:
+- How I will coach you
+- How I will support your growth
+- When I will be tough and when I will be supportive
+
+OUR GOALS: Team goals and individual goals
+
+THE CHALLENGE: End with a call to action. What are we committing to?
+
+My coaching style: [describe how you coach]
+Our team context: [returning players, strengths, areas to grow]
+Our program history: [where we have been, where we are going]</template></div><h3>What Good Output Looks Like</h3><div class="good">A one to two page letter that sounds like you, not a corporate memo. It should make a 15-year-old feel something. The best letters are short on inspirational quotes and long on specific commitments.</div><h3>How to Iterate</h3><p><b>If it's too long:</b> &ldquo;Cut this down to one page. Keep only the most important commitments.&rdquo;</p><p><b>If it sounds like a press release:</b> &ldquo;Make this sound like a coach talking to his players. Use shorter sentences.&rdquo;</p><p><b>If you want a spoken version:</b> &ldquo;Now give me a 90-second version I can read out loud at the first meeting.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Read this letter out loud at the first team meeting. Then hand each player a copy. Have them sign it. The signature isn't a contract. It's a commitment moment they'll remember.</div></article><article class="prompt" id="prompt-team-rules" data-search="team rules and standards (player-driven) create team rules with players, not to players. rules players help create are rules they actually follow. coach-imposed rules get followed when you&#x27;re watching. player-built standards get enforced by teammates when you&#x27;re not in the room. that&#x27;s the difference between rules and culture. i want my basketball team to create our own rules and standards together.
+this increases buy-in and ownership.
+
+help me design a team meeting where we cover:
+
+discussion questions:
+- what kind of team do we want to be?
+- what behaviors help us win? what behaviors hurt us?
+- how should we handle conflict?
+- what should consequences look like?
+
+categories to define:
+- practice standards (effort, focus, communication)
+- game day standards (warm-up, bench behavior, supporting teammates)
+- off-court standards (academics, social media, representing the program)
+- teammate standards (how we treat each other)
+
+accountability system:
+- who holds whom accountable?
+- what happens when standards are not met?
+- how do we course-correct without destroying trust?
+
+document it: create a team contract that every player signs.
+
+our team context: [age level, returning players, past culture issues]"><h2><span class="pnum">3.</span> Team Rules and Standards (Player-Driven)</h2><p class="usecase"><b>Use Case:</b> Create team rules WITH players, not TO players.</p><h3>Why This Matters</h3><p>Rules players help create are rules they actually follow. Coach-imposed rules get followed when you're watching. Player-built standards get enforced by teammates when you're not in the room. That's the difference between rules and culture.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-team-rules" type="button">Copy</button><pre>I want my basketball team to create our own rules and standards together.
+This increases buy-in and ownership.
+
+Help me design a team meeting where we cover:
+
+DISCUSSION QUESTIONS:
+- What kind of team do we want to be?
+- What behaviors help us win? What behaviors hurt us?
+- How should we handle conflict?
+- What should consequences look like?
+
+CATEGORIES TO DEFINE:
+- Practice standards (effort, focus, communication)
+- Game day standards (warm-up, bench behavior, supporting teammates)
+- Off-court standards (academics, social media, representing the program)
+- Teammate standards (how we treat each other)
+
+ACCOUNTABILITY SYSTEM:
+- Who holds whom accountable?
+- What happens when standards are not met?
+- How do we course-correct without destroying trust?
+
+DOCUMENT IT: Create a Team Contract that every player signs.
+
+Our team context: [age level, returning players, past culture issues]</pre><template id="tpl-team-rules">I want my basketball team to create our own rules and standards together.
+This increases buy-in and ownership.
+
+Help me design a team meeting where we cover:
+
+DISCUSSION QUESTIONS:
+- What kind of team do we want to be?
+- What behaviors help us win? What behaviors hurt us?
+- How should we handle conflict?
+- What should consequences look like?
+
+CATEGORIES TO DEFINE:
+- Practice standards (effort, focus, communication)
+- Game day standards (warm-up, bench behavior, supporting teammates)
+- Off-court standards (academics, social media, representing the program)
+- Teammate standards (how we treat each other)
+
+ACCOUNTABILITY SYSTEM:
+- Who holds whom accountable?
+- What happens when standards are not met?
+- How do we course-correct without destroying trust?
+
+DOCUMENT IT: Create a Team Contract that every player signs.
+
+Our team context: [age level, returning players, past culture issues]</template></div><h3>What Good Output Looks Like</h3><div class="good">A meeting agenda with discussion prompts you can run in 45 to 60 minutes. The output should include the questions you ask, how you facilitate, and a draft of the team contract.</div><h3>How to Iterate</h3><p><b>If the agenda is too long:</b> &ldquo;Trim this to 45 minutes. We won't have more time than that.&rdquo;</p><p><b>If you want it more facilitated:</b> &ldquo;Give me the exact questions to ask and what to do with the answers. I want to facilitate, not lecture.&rdquo;</p><p><b>If you want a printable contract:</b> &ldquo;Now write the final one-page team contract based on common answers from this kind of discussion.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Have your seniors lead the discussion. You facilitate. Peer accountability is more powerful than coach-imposed rules. The seniors will set a higher bar than you would have.</div></article><section class="part" id="part-II"><div class="kicker">PART II</div><h2>PLAYER COMMUNICATION</h2><p class="tagline">Connect with every player through intentional conversations</p></section><article class="prompt" id="prompt-development-plan" data-search="individual player development plan one-on-one conversations about each player&#x27;s growth path. every player deserves to know exactly what they need to work on, what&#x27;s expected of them, and what their path forward looks like. vague conversations create vague effort. specific plans create specific improvement. i am meeting with [player name] to discuss their development plan.
+i want this conversation to be honest, motivating, and actionable.
+
+help me structure the conversation:
+
+current state: strengths, growth areas, role on the team
+development goals: skill goals, physical goals, mental and leadership goals
+the plan: in-season focus, off-season work, resources available
+college or next level: what do college coaches need to see? (if applicable)
+obstacles: what might get in their way? how do we overcome them?
+check-ins: how often will we revisit this plan?
+
+player context:
+[grade, position, strengths, weaknesses, attitude, goals]"><h2><span class="pnum">4.</span> Individual Player Development Plan</h2><p class="usecase"><b>Use Case:</b> One-on-one conversations about each player's growth path.</p><h3>Why This Matters</h3><p>Every player deserves to know exactly what they need to work on, what's expected of them, and what their path forward looks like. Vague conversations create vague effort. Specific plans create specific improvement.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-development-plan" type="button">Copy</button><pre>I am meeting with [player name] to discuss their development plan.
+I want this conversation to be honest, motivating, and actionable.
+
+Help me structure the conversation:
+
+CURRENT STATE: Strengths, growth areas, role on the team
+DEVELOPMENT GOALS: Skill goals, physical goals, mental and leadership goals
+THE PLAN: In-season focus, off-season work, resources available
+COLLEGE OR NEXT LEVEL: What do college coaches need to see? (if applicable)
+OBSTACLES: What might get in their way? How do we overcome them?
+CHECK-INS: How often will we revisit this plan?
+
+Player context:
+[Grade, position, strengths, weaknesses, attitude, goals]</pre><template id="tpl-development-plan">I am meeting with [player name] to discuss their development plan.
+I want this conversation to be honest, motivating, and actionable.
+
+Help me structure the conversation:
+
+CURRENT STATE: Strengths, growth areas, role on the team
+DEVELOPMENT GOALS: Skill goals, physical goals, mental and leadership goals
+THE PLAN: In-season focus, off-season work, resources available
+COLLEGE OR NEXT LEVEL: What do college coaches need to see? (if applicable)
+OBSTACLES: What might get in their way? How do we overcome them?
+CHECK-INS: How often will we revisit this plan?
+
+Player context:
+[Grade, position, strengths, weaknesses, attitude, goals]</template></div><h3>What Good Output Looks Like</h3><div class="good">A conversation outline that walks through each section with talking points. You should get specific skill goals (not "improve shooting" but "raise free throw percentage from 62% to 75%"), concrete drills, and clear check-in dates.</div><h3>How to Iterate</h3><p><b>If goals feel vague:</b> &ldquo;Make the goals measurable. Numbers, not adjectives.&rdquo;</p><p><b>If you want it shorter for the player:</b> &ldquo;Now give me a one-page summary I can hand to the player after our meeting.&rdquo;</p><p><b>If the player is younger:</b> &ldquo;Adjust this for a 14-year-old who hasn't had a development conversation before. Keep the goals to 3.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Don't do this for one player. Do it for every player on your roster, even the ones who barely play. Every kid deserves a path. When a parent asks about playing time, you have a documented plan you can point to.</div></article><article class="prompt" id="prompt-tough-conversation" data-search="tough conversation framework addressing behavior, effort, or attitude issues. the conversations you&#x27;d rather not have are often the most important ones. most coaches either avoid them (and lose the locker room) or overheat them (and lose the player). this framework helps you be direct without being destructive. i need to have a difficult conversation with [player] about [issue].
+i want to be direct but not destroy our relationship.
+
+help me structure this conversation:
+
+prepare:
+- what specifically happened? (facts, not feelings)
+- why does it matter? (impact on team, development, standards)
+- what do i want to happen next?
+
+the conversation:
+- state the facts: here is what i observed...
+- explain the impact: here is why it matters...
+- ask their perspective: help me understand your side
+- set clear expectations: here is what needs to change...
+- offer support: here is how i will help you...
+- consequences: if this continues...
+
+follow-up: how will i know if it&#x27;s improving? when do we check in?
+
+situation details:
+[what happened, player history, what you have tried, what is at stake]"><h2><span class="pnum">5.</span> Tough Conversation Framework</h2><p class="usecase"><b>Use Case:</b> Addressing behavior, effort, or attitude issues.</p><h3>Why This Matters</h3><p>The conversations you'd rather not have are often the most important ones. Most coaches either avoid them (and lose the locker room) or overheat them (and lose the player). This framework helps you be direct without being destructive.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-tough-conversation" type="button">Copy</button><pre>I need to have a difficult conversation with [player] about [issue].
+I want to be direct but not destroy our relationship.
+
+Help me structure this conversation:
+
+PREPARE:
+- What specifically happened? (facts, not feelings)
+- Why does it matter? (impact on team, development, standards)
+- What do I want to happen next?
+
+THE CONVERSATION:
+- State the Facts: Here is what I observed...
+- Explain the Impact: Here is why it matters...
+- Ask Their Perspective: Help me understand your side
+- Set Clear Expectations: Here is what needs to change...
+- Offer Support: Here is how I will help you...
+- Consequences: If this continues...
+
+FOLLOW-UP: How will I know if it&#x27;s improving? When do we check in?
+
+Situation details:
+[What happened, player history, what you have tried, what is at stake]</pre><template id="tpl-tough-conversation">I need to have a difficult conversation with [player] about [issue].
+I want to be direct but not destroy our relationship.
+
+Help me structure this conversation:
+
+PREPARE:
+- What specifically happened? (facts, not feelings)
+- Why does it matter? (impact on team, development, standards)
+- What do I want to happen next?
+
+THE CONVERSATION:
+- State the Facts: Here is what I observed...
+- Explain the Impact: Here is why it matters...
+- Ask Their Perspective: Help me understand your side
+- Set Clear Expectations: Here is what needs to change...
+- Offer Support: Here is how I will help you...
+- Consequences: If this continues...
+
+FOLLOW-UP: How will I know if it&#x27;s improving? When do we check in?
+
+Situation details:
+[What happened, player history, what you have tried, what is at stake]</template></div><h3>What Good Output Looks Like</h3><div class="good">A conversation script that's short on speeches and long on questions. The best output gives you the actual sentences you'd say and includes pauses to listen.</div><h3>How to Iterate</h3><p><b>If it sounds like a lecture:</b> &ldquo;Cut my talking in half. Add more questions where I just listen.&rdquo;</p><p><b>If it's too soft:</b> &ldquo;This is too gentle for the situation. Make me more direct without being harsh.&rdquo;</p><p><b>If you want to roleplay it:</b> &ldquo;Play the player. I'll start the conversation. Push back like a 17-year-old would.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Ask their perspective BEFORE you jump to consequences. You may learn something that changes your approach entirely. Most coaches go in with the verdict already decided. The best ones go in with a question.</div></article><article class="prompt" id="prompt-mid-season-check-in" data-search="mid-season player check-in the 10-minute conversation that keeps every player bought in through the grind. by mid-season, roles have hardened. your starters know where they stand. your bench is quietly doing the math on their minutes. this is when locker rooms split, and it almost never announces itself. a short individual check-in with every player, especially the ones who don&#x27;t play much, is the cheapest culture insurance you can buy. i am doing mid-season check-ins with every player on my roster.
+each conversation is about 10 minutes. i want players to leave feeling seen,
+clear on their role, and clear on what could change it.
+
+help me build a check-in structure:
+
+open: one question that gets them talking, not nodding
+role check: here is your role right now and why it matters to the team
+progress: one thing they have clearly improved since day one
+path: the one or two specific things that would earn them more
+(minutes, touches, a bigger role)
+their turn: what do you need from me that you are not getting?
+close: one commitment from each of us before the next check-in
+
+give me versions for three player types:
+- the starter who is comfortable and needs a push
+- the rotation player fighting for minutes
+- the bench player who barely plays and may be losing belief
+
+my roster context: [record, morale, players you are worried about]"><h2><span class="pnum">6.</span> Mid-Season Player Check-In <span class="new">NEW</span></h2><p class="usecase"><b>Use Case:</b> The 10-minute conversation that keeps every player bought in through the grind.</p><h3>Why This Matters</h3><p>By mid-season, roles have hardened. Your starters know where they stand. Your bench is quietly doing the math on their minutes. This is when locker rooms split, and it almost never announces itself. A short individual check-in with every player, especially the ones who don't play much, is the cheapest culture insurance you can buy.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-mid-season-check-in" type="button">Copy</button><pre>I am doing mid-season check-ins with every player on my roster.
+Each conversation is about 10 minutes. I want players to leave feeling seen,
+clear on their role, and clear on what could change it.
+
+Help me build a check-in structure:
+
+OPEN: One question that gets them talking, not nodding
+ROLE CHECK: Here is your role right now and why it matters to the team
+PROGRESS: One thing they have clearly improved since day one
+PATH: The one or two specific things that would earn them more
+(minutes, touches, a bigger role)
+THEIR TURN: What do you need from me that you are not getting?
+CLOSE: One commitment from each of us before the next check-in
+
+Give me versions for three player types:
+- The starter who is comfortable and needs a push
+- The rotation player fighting for minutes
+- The bench player who barely plays and may be losing belief
+
+My roster context: [record, morale, players you are worried about]</pre><template id="tpl-mid-season-check-in">I am doing mid-season check-ins with every player on my roster.
+Each conversation is about 10 minutes. I want players to leave feeling seen,
+clear on their role, and clear on what could change it.
+
+Help me build a check-in structure:
+
+OPEN: One question that gets them talking, not nodding
+ROLE CHECK: Here is your role right now and why it matters to the team
+PROGRESS: One thing they have clearly improved since day one
+PATH: The one or two specific things that would earn them more
+(minutes, touches, a bigger role)
+THEIR TURN: What do you need from me that you are not getting?
+CLOSE: One commitment from each of us before the next check-in
+
+Give me versions for three player types:
+- The starter who is comfortable and needs a push
+- The rotation player fighting for minutes
+- The bench player who barely plays and may be losing belief
+
+My roster context: [record, morale, players you are worried about]</template></div><h3>What Good Output Looks Like</h3><div class="good">Three short conversation guides you could run between drills at practice. The bench player version should be the most specific. That's the kid deciding this week whether to come back next season.</div><h3>How to Iterate</h3><p><b>If it feels like a performance review:</b> &ldquo;Make this warmer. It's a conversation between a coach and a kid, not an HR meeting.&rdquo;</p><p><b>If the role talk is too vague:</b> &ldquo;For the rotation player, give me exact words to explain why he isn't starting without crushing him.&rdquo;</p><p><b>If you're short on time:</b> &ldquo;Compress this to 5 minutes per player. What do I cut?&rdquo;</p><div class="tip"><b>COACH TIP:</b> Schedule these in week 6 or 7, before the losing streak or the playing-time email, not after. A check-in that happens before the problem reads as care. The same conversation after the problem reads as damage control.</div></article><section class="part" id="part-III"><div class="kicker">PART III</div><h2>SEASON PLANNING AND ORGANIZATION</h2><p class="tagline">Win the season before it starts with intentional preparation</p></section><article class="prompt" id="prompt-tryouts-cuts" data-search="tryouts, cuts, and roster decisions run a fair tryout, pick the right roster, and handle the hardest conversation of the year. nothing shapes your season, or your reputation in the community, like how you run tryouts and deliver cuts. a sloppy tryout breeds all-season doubt about your fairness. a rushed cut conversation creates an enemy family for four years. clear criteria, documented evaluations, and a humane cut conversation protect the kid, the program, and you. i am planning basketball tryouts and will have to make cuts.
+i want the process to be fair, documented, and defensible,
+and i want the cut conversations to be honest and humane.
+
+help me build:
+
+evaluation criteria: skill, athleticism, basketball iq, coachability,
+attitude, effort. how do i weight them for my program?
+
+tryout structure: [number] days, [number] players trying out,
+[number] roster spots. drills and scrimmage formats that reveal the
+criteria above, plus a simple scoring sheet my assistants and i can use.
+
+the bubble: how to handle the last 2-3 spots. tiebreakers.
+when to keep a younger player over a senior.
+
+the cut conversation: a short, honest, face-to-face script that:
+- tells them the decision in the first two sentences
+- gives one or two real reasons, not a list of everything wrong
+- tells them specifically what to work on if they want to try again
+- ends with genuine respect for trying out
+
+parent follow-up: what i say when the parent emails or calls about the cut
+
+my program context: [levels, roster sizes, school expectations, past issues]"><h2><span class="pnum">7.</span> Tryouts, Cuts, and Roster Decisions <span class="new">NEW</span></h2><p class="usecase"><b>Use Case:</b> Run a fair tryout, pick the right roster, and handle the hardest conversation of the year.</p><h3>Why This Matters</h3><p>Nothing shapes your season, or your reputation in the community, like how you run tryouts and deliver cuts. A sloppy tryout breeds all-season doubt about your fairness. A rushed cut conversation creates an enemy family for four years. Clear criteria, documented evaluations, and a humane cut conversation protect the kid, the program, and you.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-tryouts-cuts" type="button">Copy</button><pre>I am planning basketball tryouts and will have to make cuts.
+I want the process to be fair, documented, and defensible,
+and I want the cut conversations to be honest and humane.
+
+Help me build:
+
+EVALUATION CRITERIA: Skill, athleticism, basketball IQ, coachability,
+attitude, effort. How do I weight them for my program?
+
+TRYOUT STRUCTURE: [number] days, [number] players trying out,
+[number] roster spots. Drills and scrimmage formats that reveal the
+criteria above, plus a simple scoring sheet my assistants and I can use.
+
+THE BUBBLE: How to handle the last 2-3 spots. Tiebreakers.
+When to keep a younger player over a senior.
+
+THE CUT CONVERSATION: A short, honest, face-to-face script that:
+- Tells them the decision in the first two sentences
+- Gives one or two real reasons, not a list of everything wrong
+- Tells them specifically what to work on if they want to try again
+- Ends with genuine respect for trying out
+
+PARENT FOLLOW-UP: What I say when the parent emails or calls about the cut
+
+My program context: [levels, roster sizes, school expectations, past issues]</pre><template id="tpl-tryouts-cuts">I am planning basketball tryouts and will have to make cuts.
+I want the process to be fair, documented, and defensible,
+and I want the cut conversations to be honest and humane.
+
+Help me build:
+
+EVALUATION CRITERIA: Skill, athleticism, basketball IQ, coachability,
+attitude, effort. How do I weight them for my program?
+
+TRYOUT STRUCTURE: [number] days, [number] players trying out,
+[number] roster spots. Drills and scrimmage formats that reveal the
+criteria above, plus a simple scoring sheet my assistants and I can use.
+
+THE BUBBLE: How to handle the last 2-3 spots. Tiebreakers.
+When to keep a younger player over a senior.
+
+THE CUT CONVERSATION: A short, honest, face-to-face script that:
+- Tells them the decision in the first two sentences
+- Gives one or two real reasons, not a list of everything wrong
+- Tells them specifically what to work on if they want to try again
+- Ends with genuine respect for trying out
+
+PARENT FOLLOW-UP: What I say when the parent emails or calls about the cut
+
+My program context: [levels, roster sizes, school expectations, past issues]</template></div><h3>What Good Output Looks Like</h3><div class="good">A complete tryout plan with a printable scoring sheet, clear criteria weights, and a cut conversation script under 90 seconds. The script should deliver the decision immediately. Making a kid wait through a preamble is the cruelest part of most cut conversations.</div><h3>How to Iterate</h3><p><b>If the criteria feel generic:</b> &ldquo;Weight these criteria for a program that values [defense/pace/culture] above everything.&rdquo;</p><p><b>If the cut script sounds cold:</b> &ldquo;Rewrite the cut conversation for a freshman I genuinely want back next year.&rdquo;</p><p><b>If you fear the parent response:</b> &ldquo;Now draft my reply to a parent who emails demanding to know why their kid was cut.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Cut face-to-face, never by a list on a door. It costs you one hard afternoon and buys you years of credibility. The kids you cut well come back out next year. The kids you cut badly take five friends with them.</div></article><article class="prompt" id="prompt-master-plan" data-search="pre-season master plan organize your entire season before first practice. most coaches plan game-to-game, then wonder why their team peaks in november and dies in february. a master plan thinks in phases. the teams that win in march were planned in october. i am planning our basketball season. help me create a master plan.
+
+season overview:
+first practice: [date] | first game: [date]
+key games or tournaments: [list dates]
+break periods: [holidays, exams] | playoffs: [date]
+
+help me plan four phases:
+
+phase 1 - pre-season: conditioning, fundamentals, system install,
+team building
+phase 2 - early season: implementing system, building confidence,
+setting rotation
+phase 3 - mid-season: adjustments, maintaining energy, addressing
+weaknesses
+phase 4 - late season and playoffs: peaking, championship mentality,
+clutch preparation
+
+year-round: post-season evaluation, off-season development, summer training
+
+our team context: [team, schedule difficulty, personnel, goals]"><h2><span class="pnum">8.</span> Pre-Season Master Plan</h2><p class="usecase"><b>Use Case:</b> Organize your entire season before first practice.</p><h3>Why This Matters</h3><p>Most coaches plan game-to-game, then wonder why their team peaks in November and dies in February. A master plan thinks in phases. The teams that win in March were planned in October.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-master-plan" type="button">Copy</button><pre>I am planning our basketball season. Help me create a master plan.
+
+SEASON OVERVIEW:
+First practice: [date] | First game: [date]
+Key games or tournaments: [list dates]
+Break periods: [holidays, exams] | Playoffs: [date]
+
+Help me plan four phases:
+
+PHASE 1 - PRE-SEASON: Conditioning, fundamentals, system install,
+team building
+PHASE 2 - EARLY SEASON: Implementing system, building confidence,
+setting rotation
+PHASE 3 - MID-SEASON: Adjustments, maintaining energy, addressing
+weaknesses
+PHASE 4 - LATE SEASON AND PLAYOFFS: Peaking, championship mentality,
+clutch preparation
+
+YEAR-ROUND: Post-season evaluation, off-season development, summer training
+
+Our team context: [team, schedule difficulty, personnel, goals]</pre><template id="tpl-master-plan">I am planning our basketball season. Help me create a master plan.
+
+SEASON OVERVIEW:
+First practice: [date] | First game: [date]
+Key games or tournaments: [list dates]
+Break periods: [holidays, exams] | Playoffs: [date]
+
+Help me plan four phases:
+
+PHASE 1 - PRE-SEASON: Conditioning, fundamentals, system install,
+team building
+PHASE 2 - EARLY SEASON: Implementing system, building confidence,
+setting rotation
+PHASE 3 - MID-SEASON: Adjustments, maintaining energy, addressing
+weaknesses
+PHASE 4 - LATE SEASON AND PLAYOFFS: Peaking, championship mentality,
+clutch preparation
+
+YEAR-ROUND: Post-season evaluation, off-season development, summer training
+
+Our team context: [team, schedule difficulty, personnel, goals]</template></div><h3>What Good Output Looks Like</h3><div class="good">A four-phase plan with specific focus areas, key dates, and what gets installed when. You should see what to teach in week 1 vs week 6, when to back off conditioning, and how to peak for playoffs.</div><h3>How to Iterate</h3><p><b>If you want a calendar view:</b> &ldquo;Now lay this out as a week-by-week calendar from first practice to playoffs.&rdquo;</p><p><b>If you want it shorter:</b> &ldquo;Give me the one-page summary with just the phase, dates, and top 3 priorities.&rdquo;</p><p><b>If you want practice priorities:</b> &ldquo;For each phase, give me the top 3 things every practice should include.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Print the master plan and pin it where you'll see it every day. The point isn't to follow it perfectly. It's to remember the bigger picture when you're tempted to get reactive.</div></article><article class="prompt" id="prompt-practice-planning" data-search="practice planning template build efficient, purposeful practices. bad practices waste your players&#x27; time and your own. good practices have a purpose for every minute. the difference between a 90-minute practice that feels like 60 and one that feels like 3 hours is structure. i am planning basketball practice for [date or phase of season].
+i want every minute to be purposeful.
+
+practice details:
+duration: [time] | season phase: [phase]
+days until next game: [number] | team needs: [what we need]
+
+help me structure:
+
+warm-up (10-15 min): dynamic stretching, skill work, energy setting
+skill development (20-30 min): individual work, teaching emphasis
+team concepts (20-30 min): offensive focus, defensive focus, situations
+competitive (15-25 min): scrimmaging with emphasis and constraints
+conditioning or culture (10-15 min): finish strong, culture moment
+
+keys: most important teaching point, energy level needed, who needs
+extra attention
+
+current team state: [how is the team doing? what needs work?]"><h2><span class="pnum">9.</span> Practice Planning Template</h2><p class="usecase"><b>Use Case:</b> Build efficient, purposeful practices.</p><h3>Why This Matters</h3><p>Bad practices waste your players' time and your own. Good practices have a purpose for every minute. The difference between a 90-minute practice that feels like 60 and one that feels like 3 hours is structure.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-practice-planning" type="button">Copy</button><pre>I am planning basketball practice for [date or phase of season].
+I want every minute to be purposeful.
+
+PRACTICE DETAILS:
+Duration: [time] | Season phase: [phase]
+Days until next game: [number] | Team needs: [what we need]
+
+Help me structure:
+
+WARM-UP (10-15 min): Dynamic stretching, skill work, energy setting
+SKILL DEVELOPMENT (20-30 min): Individual work, teaching emphasis
+TEAM CONCEPTS (20-30 min): Offensive focus, defensive focus, situations
+COMPETITIVE (15-25 min): Scrimmaging with emphasis and constraints
+CONDITIONING OR CULTURE (10-15 min): Finish strong, culture moment
+
+KEYS: Most important teaching point, energy level needed, who needs
+extra attention
+
+Current team state: [How is the team doing? What needs work?]</pre><template id="tpl-practice-planning">I am planning basketball practice for [date or phase of season].
+I want every minute to be purposeful.
+
+PRACTICE DETAILS:
+Duration: [time] | Season phase: [phase]
+Days until next game: [number] | Team needs: [what we need]
+
+Help me structure:
+
+WARM-UP (10-15 min): Dynamic stretching, skill work, energy setting
+SKILL DEVELOPMENT (20-30 min): Individual work, teaching emphasis
+TEAM CONCEPTS (20-30 min): Offensive focus, defensive focus, situations
+COMPETITIVE (15-25 min): Scrimmaging with emphasis and constraints
+CONDITIONING OR CULTURE (10-15 min): Finish strong, culture moment
+
+KEYS: Most important teaching point, energy level needed, who needs
+extra attention
+
+Current team state: [How is the team doing? What needs work?]</template></div><h3>What Good Output Looks Like</h3><div class="good">A minute-by-minute practice plan with clear segments. You should be able to print it and hand it to an assistant.</div><h3>How to Iterate</h3><p><b>If you want specific drills:</b> &ldquo;Replace the generic drill descriptions with named drills I can run.&rdquo;</p><p><b>If you want it for a specific opponent:</b> &ldquo;Adjust this practice plan to prepare for [opponent] who runs [their main set].&rdquo;</p><p><b>If you want it player-specific:</b> &ldquo;Add notes on what each rotation player should focus on during this practice.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Build a few practice templates per phase (early season, mid-season, playoff prep) and reuse them. Don't build from scratch every day. The structure is the same. Only the details change.</div></article><section class="part" id="part-IV"><div class="kicker">PART IV</div><h2>PARENT AND EXTERNAL COMMUNICATION</h2><p class="tagline">Set expectations early and communicate with confidence</p></section><article class="prompt" id="prompt-parent-meeting" data-search="pre-season parent meeting script set expectations with parents to prevent issues all season. most parent problems can be prevented, not just managed. the 30 minutes you spend in september is worth 30 hours of drama avoided in january. i am holding a pre-season meeting with basketball parents.
+help me create a meeting agenda covering:
+
+welcome and philosophy: who i am, what our program stands for
+expectations for players: attendance, academics, behavior, representation
+
+expectations for parents:
+- 24-hour rule (wait 24 hours before contacting me after a game)
+- how to communicate concerns (email or meetings, not during or after games)
+- playing time philosophy (earned, not given)
+
+playing time - address directly:
+how it is determined, how players can earn more, why i cannot discuss it
+publicly
+
+the ask: trust the process, support all players, model good sportsmanship
+
+my coaching approach: [your style]
+common parent issues to prevent: [past problems]"><h2><span class="pnum">10.</span> Pre-Season Parent Meeting Script</h2><p class="usecase"><b>Use Case:</b> Set expectations with parents to prevent issues all season.</p><h3>Why This Matters</h3><p>Most parent problems can be prevented, not just managed. The 30 minutes you spend in September is worth 30 hours of drama avoided in January.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-parent-meeting" type="button">Copy</button><pre>I am holding a pre-season meeting with basketball parents.
+Help me create a meeting agenda covering:
+
+WELCOME AND PHILOSOPHY: Who I am, what our program stands for
+EXPECTATIONS FOR PLAYERS: Attendance, academics, behavior, representation
+
+EXPECTATIONS FOR PARENTS:
+- 24-hour rule (wait 24 hours before contacting me after a game)
+- How to communicate concerns (email or meetings, NOT during or after games)
+- Playing time philosophy (earned, not given)
+
+PLAYING TIME - Address directly:
+How it is determined, how players can earn more, why I cannot discuss it
+publicly
+
+THE ASK: Trust the process, support all players, model good sportsmanship
+
+My coaching approach: [your style]
+Common parent issues to prevent: [past problems]</pre><template id="tpl-parent-meeting">I am holding a pre-season meeting with basketball parents.
+Help me create a meeting agenda covering:
+
+WELCOME AND PHILOSOPHY: Who I am, what our program stands for
+EXPECTATIONS FOR PLAYERS: Attendance, academics, behavior, representation
+
+EXPECTATIONS FOR PARENTS:
+- 24-hour rule (wait 24 hours before contacting me after a game)
+- How to communicate concerns (email or meetings, NOT during or after games)
+- Playing time philosophy (earned, not given)
+
+PLAYING TIME - Address directly:
+How it is determined, how players can earn more, why I cannot discuss it
+publicly
+
+THE ASK: Trust the process, support all players, model good sportsmanship
+
+My coaching approach: [your style]
+Common parent issues to prevent: [past problems]</template></div><h3>What Good Output Looks Like</h3><div class="good">A meeting agenda you can run in 45 to 60 minutes. The script should cover the topics with specific language for the awkward parts (playing time, the 24-hour rule).</div><h3>How to Iterate</h3><p><b>If the playing time section is too soft:</b> &ldquo;Make the playing time section more direct.&rdquo;</p><p><b>If you want a handout:</b> &ldquo;Now create a one-page handout I can give parents that summarizes the rules.&rdquo;</p><p><b>If you want Q&amp;A prep:</b> &ldquo;Give me the 5 questions parents are most likely to ask, and how I should answer.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Hand parents a printed copy of the playing time and communication policies. When the issue comes up later (and it will), you can refer them back to the document they received in September. Documentation is your best friend.</div></article><article class="prompt" id="prompt-ad-communication" data-search="communicating with your ad and administration build the administrative relationship you&#x27;ll need before the day you need it. when a parent goes over your head, and eventually one will, the outcome was decided months earlier by whether your ad already knew your side of the story. coaches who only talk to administration when there&#x27;s a problem are strangers asking for favors. a short, consistent communication rhythm makes your ad your advocate instead of your judge. i want to build a strong working relationship with my athletic director
+and school administration, and keep them informed all season.
+
+help me create:
+
+season kickoff brief: a one-page pre-season summary for my ad covering
+my philosophy, team goals, key policies (playing time, communication,
+discipline), and what i will do when a parent escalates
+
+monthly update template: a short email format covering record, player
+wins on and off the court, upcoming needs, and any brewing situations
+they should hear about from me first
+
+the heads-up email: a template for flagging a situation early
+(angry parent, discipline issue, injury) with facts, what i have done,
+and what i need from them
+
+asking for resources: how to make the case for [budget item, facility
+time, assistant stipend] with the program data that justifies it
+
+my situation: [school size, ad relationship today, past friction, goals]"><h2><span class="pnum">11.</span> Communicating with Your AD and Administration <span class="new">NEW</span></h2><p class="usecase"><b>Use Case:</b> Build the administrative relationship you'll need before the day you need it.</p><h3>Why This Matters</h3><p>When a parent goes over your head, and eventually one will, the outcome was decided months earlier by whether your AD already knew your side of the story. Coaches who only talk to administration when there's a problem are strangers asking for favors. A short, consistent communication rhythm makes your AD your advocate instead of your judge.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-ad-communication" type="button">Copy</button><pre>I want to build a strong working relationship with my athletic director
+and school administration, and keep them informed all season.
+
+Help me create:
+
+SEASON KICKOFF BRIEF: A one-page pre-season summary for my AD covering
+my philosophy, team goals, key policies (playing time, communication,
+discipline), and what I will do when a parent escalates
+
+MONTHLY UPDATE TEMPLATE: A short email format covering record, player
+wins on and off the court, upcoming needs, and any brewing situations
+they should hear about from me first
+
+THE HEADS-UP EMAIL: A template for flagging a situation early
+(angry parent, discipline issue, injury) with facts, what I have done,
+and what I need from them
+
+ASKING FOR RESOURCES: How to make the case for [budget item, facility
+time, assistant stipend] with the program data that justifies it
+
+My situation: [school size, AD relationship today, past friction, goals]</pre><template id="tpl-ad-communication">I want to build a strong working relationship with my athletic director
+and school administration, and keep them informed all season.
+
+Help me create:
+
+SEASON KICKOFF BRIEF: A one-page pre-season summary for my AD covering
+my philosophy, team goals, key policies (playing time, communication,
+discipline), and what I will do when a parent escalates
+
+MONTHLY UPDATE TEMPLATE: A short email format covering record, player
+wins on and off the court, upcoming needs, and any brewing situations
+they should hear about from me first
+
+THE HEADS-UP EMAIL: A template for flagging a situation early
+(angry parent, discipline issue, injury) with facts, what I have done,
+and what I need from them
+
+ASKING FOR RESOURCES: How to make the case for [budget item, facility
+time, assistant stipend] with the program data that justifies it
+
+My situation: [school size, AD relationship today, past friction, goals]</template></div><h3>What Good Output Looks Like</h3><div class="good">Ready-to-send templates, each under 200 words. The heads-up email matters most: it should state facts without editorializing, show you've already acted, and make the ask specific. ADs remember the coaches who never surprised them.</div><h3>How to Iterate</h3><p><b>If the updates feel like homework:</b> &ldquo;Cut the monthly update to 5 bullet points I can fill in from my phone in 3 minutes.&rdquo;</p><p><b>If a situation is live right now:</b> &ldquo;Help me write the heads-up email about [situation] to send today.&rdquo;</p><p><b>If you're making a budget ask:</b> &ldquo;Build the one-page case for [item] using participation numbers, safety, and program growth.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Send the monthly update even when nothing is wrong. Especially when nothing is wrong. The whole play is that when your name shows up in your AD's inbox, it's routine and positive, so the one urgent email lands with credibility already banked.</div></article><article class="prompt" id="prompt-recruiting" data-search="recruiting communication for college coaches helping players connect with college programs. most high school players have no idea how to talk to a college coach. they send the same generic email to 30 schools and wonder why they don&#x27;t hear back. teaching them how to communicate is one of the most underrated parts of being a coach. i am helping [player name] communicate with college coaches.
+they are a [grade] [position] with [skills or stats].
+
+help me coach them on:
+
+initial email: subject line, who they are, value proposition, film links,
+call to action
+follow-up strategy: when, what to say, how often is too often
+social media: what coaches look for, what to post vs. avoid
+camp or visit communication: introductions, questions to ask, thank you
+notes
+keeping coaches updated: season updates, academics, awards, schedule
+
+player details: [level, realistic options, strengths, academics, personality]"><h2><span class="pnum">12.</span> Recruiting Communication for College Coaches</h2><p class="usecase"><b>Use Case:</b> Helping players connect with college programs.</p><h3>Why This Matters</h3><p>Most high school players have no idea how to talk to a college coach. They send the same generic email to 30 schools and wonder why they don't hear back. Teaching them how to communicate is one of the most underrated parts of being a coach.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-recruiting" type="button">Copy</button><pre>I am helping [player name] communicate with college coaches.
+They are a [grade] [position] with [skills or stats].
+
+Help me coach them on:
+
+INITIAL EMAIL: Subject line, who they are, value proposition, film links,
+call to action
+FOLLOW-UP STRATEGY: When, what to say, how often is too often
+SOCIAL MEDIA: What coaches look for, what to post vs. avoid
+CAMP OR VISIT COMMUNICATION: Introductions, questions to ask, thank you
+notes
+KEEPING COACHES UPDATED: Season updates, academics, awards, schedule
+
+Player details: [level, realistic options, strengths, academics, personality]</pre><template id="tpl-recruiting">I am helping [player name] communicate with college coaches.
+They are a [grade] [position] with [skills or stats].
+
+Help me coach them on:
+
+INITIAL EMAIL: Subject line, who they are, value proposition, film links,
+call to action
+FOLLOW-UP STRATEGY: When, what to say, how often is too often
+SOCIAL MEDIA: What coaches look for, what to post vs. avoid
+CAMP OR VISIT COMMUNICATION: Introductions, questions to ask, thank you
+notes
+KEEPING COACHES UPDATED: Season updates, academics, awards, schedule
+
+Player details: [level, realistic options, strengths, academics, personality]</template></div><h3>What Good Output Looks Like</h3><div class="good">Drafted email templates the player can send, with specific subject lines, opening lines, and clear next steps. The output should match the level the player is realistically targeting.</div><h3>How to Iterate</h3><p><b>If templates feel generic:</b> &ldquo;Make the email more specific to my player. Reference their actual stats and position.&rdquo;</p><p><b>If the level is wrong:</b> &ldquo;Adjust this for a player targeting D3 and JUCO programs, not high D1.&rdquo;</p><p><b>If you want a follow-up:</b> &ldquo;Now write the second email I send if I don't hear back in 2 weeks.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Have the player draft their own version after seeing the AI's example. Compare them side by side. The point is for them to learn how to write these emails, not to send AI-generated ones forever.</div></article><section class="part" id="part-V"><div class="kicker">PART V</div><h2>GAME PREPARATION AND SCOUTING</h2><p class="tagline">Outprepare every opponent with systematic game planning</p></section><article class="prompt" id="prompt-scouting-report" data-search="opponent scouting report builder prepare your team with a clear, actionable game plan. a good scouting report tells your players three things: what the opponent does, what we need to stop, and what we&#x27;re going to attack. most coaches over-pack their reports with information players can&#x27;t remember during the game. less is more. i am preparing to play [opponent] on [date].
+help me create a clear, actionable scouting report.
+
+opponent overview: record, offensive style, defensive style, best players
+their strengths: what they do well, what makes them dangerous
+their weaknesses: what they struggle with, how others have beaten them
+keys to the game: 3-5 things we must do to win
+defensive game plan: how we guard their best players, what sets to stop
+offensive game plan: what we attack, which of our actions work best
+personnel matchups: who guards whom? where are the advantages?
+practice preparation: what to work on, how to simulate their style
+
+what i know about opponent: [film notes, past games, intel]"><h2><span class="pnum">13.</span> Opponent Scouting Report Builder</h2><p class="usecase"><b>Use Case:</b> Prepare your team with a clear, actionable game plan.</p><h3>Why This Matters</h3><p>A good scouting report tells your players three things: what the opponent does, what we need to stop, and what we're going to attack. Most coaches over-pack their reports with information players can't remember during the game. Less is more.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-scouting-report" type="button">Copy</button><pre>I am preparing to play [opponent] on [date].
+Help me create a clear, actionable scouting report.
+
+OPPONENT OVERVIEW: Record, offensive style, defensive style, best players
+THEIR STRENGTHS: What they do well, what makes them dangerous
+THEIR WEAKNESSES: What they struggle with, how others have beaten them
+KEYS TO THE GAME: 3-5 things we MUST do to win
+DEFENSIVE GAME PLAN: How we guard their best players, what sets to stop
+OFFENSIVE GAME PLAN: What we attack, which of our actions work best
+PERSONNEL MATCHUPS: Who guards whom? Where are the advantages?
+PRACTICE PREPARATION: What to work on, how to simulate their style
+
+What I know about opponent: [film notes, past games, intel]</pre><template id="tpl-scouting-report">I am preparing to play [opponent] on [date].
+Help me create a clear, actionable scouting report.
+
+OPPONENT OVERVIEW: Record, offensive style, defensive style, best players
+THEIR STRENGTHS: What they do well, what makes them dangerous
+THEIR WEAKNESSES: What they struggle with, how others have beaten them
+KEYS TO THE GAME: 3-5 things we MUST do to win
+DEFENSIVE GAME PLAN: How we guard their best players, what sets to stop
+OFFENSIVE GAME PLAN: What we attack, which of our actions work best
+PERSONNEL MATCHUPS: Who guards whom? Where are the advantages?
+PRACTICE PREPARATION: What to work on, how to simulate their style
+
+What I know about opponent: [film notes, past games, intel]</template></div><h3>What Good Output Looks Like</h3><div class="good">A scouting report that fits on one to two pages. The keys to the game should be 3 to 5, not 10. Players can hold three things in their heads on game day, not 30.</div><h3>How to Iterate</h3><p><b>If the report is too long:</b> &ldquo;Cut this in half. Keep only what players will actually remember during the game.&rdquo;</p><p><b>If you want a player version:</b> &ldquo;Now give me a one-page version I can hand to my players.&rdquo;</p><p><b>If you need bench reminders:</b> &ldquo;Now give me the bench reminders I should yell during the game. Short phrases only.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Print two versions: a long one for you and your assistants, and a one-page version with just the keys for the players. They don't need the same level of detail you do.</div></article><article class="prompt" id="prompt-game-day-checklist" data-search="game day preparation checklist stay organized and focused on game day. game days are full of small details that derail you if you forget them. a checklist isn&#x27;t weakness, it&#x27;s discipline. the best head coaches run from a list because their brain needs to be free for the game. create a comprehensive game day checklist for me.
+
+pre-game (morning): review scouting report, 3 keys, pre-game talk,
+confirm transportation, check roster and eligibility
+
+arrival (90 min before): walk court, coordinate officials, set up bench
+
+team arrival (60 min before): uniforms ready, team meeting, warm-up,
+individual shooting, final pre-game meeting
+
+during game: rotation plan, timeout script, halftime adjustments,
+assistant communication, bench management
+
+post-game: brief team talk, opponent interaction, equipment, schedule next
+
+that night: review film, notes for practice, decompress
+
+customize for: [home vs. away, level of program]"><h2><span class="pnum">14.</span> Game Day Preparation Checklist</h2><p class="usecase"><b>Use Case:</b> Stay organized and focused on game day.</p><h3>Why This Matters</h3><p>Game days are full of small details that derail you if you forget them. A checklist isn't weakness, it's discipline. The best head coaches run from a list because their brain needs to be free for the game.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-game-day-checklist" type="button">Copy</button><pre>Create a comprehensive game day checklist for me.
+
+PRE-GAME (Morning): Review scouting report, 3 keys, pre-game talk,
+confirm transportation, check roster and eligibility
+
+ARRIVAL (90 min before): Walk court, coordinate officials, set up bench
+
+TEAM ARRIVAL (60 min before): Uniforms ready, team meeting, warm-up,
+individual shooting, final pre-game meeting
+
+DURING GAME: Rotation plan, timeout script, halftime adjustments,
+assistant communication, bench management
+
+POST-GAME: Brief team talk, opponent interaction, equipment, schedule next
+
+THAT NIGHT: Review film, notes for practice, decompress
+
+Customize for: [Home vs. away, level of program]</pre><template id="tpl-game-day-checklist">Create a comprehensive game day checklist for me.
+
+PRE-GAME (Morning): Review scouting report, 3 keys, pre-game talk,
+confirm transportation, check roster and eligibility
+
+ARRIVAL (90 min before): Walk court, coordinate officials, set up bench
+
+TEAM ARRIVAL (60 min before): Uniforms ready, team meeting, warm-up,
+individual shooting, final pre-game meeting
+
+DURING GAME: Rotation plan, timeout script, halftime adjustments,
+assistant communication, bench management
+
+POST-GAME: Brief team talk, opponent interaction, equipment, schedule next
+
+THAT NIGHT: Review film, notes for practice, decompress
+
+Customize for: [Home vs. away, level of program]</template></div><h3>What Good Output Looks Like</h3><div class="good">A checklist you can actually print and check off. Each item should be specific.</div><h3>How to Iterate</h3><p><b>If you want it shorter:</b> &ldquo;Trim this to the most important 10 items.&rdquo;</p><p><b>If you want it for road games:</b> &ldquo;Now adjust this checklist for an away game. What changes?&rdquo;</p><p><b>If you want assistant assignments:</b> &ldquo;Now show me which items I delegate to my assistants and which I keep myself.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Use the same checklist every game. The repetition is the point. By the third game, you'll have it memorized.</div></article><article class="prompt" id="prompt-timeout-framework" data-search="timeout strategy framework maximize the impact of your 60-second timeouts. most timeouts are wasted. coaches use them to vent, players check their water, and 60 seconds evaporate. sixty seconds is enough time to change the game if you know what you&#x27;re doing with it. help me create a timeout framework so i am always intentional.
+
+timeout categories:
+momentum timeout: stopping opponent run, reset energy
+strategic timeout: making adjustments, changing what is not working
+end of quarter or half: maximizing possession, execution, clock management
+late game: crunch time execution, trust, mental toughness
+
+timeout structure (60 seconds):
+:00-:10 players hydrate, catch breath, get to huddle
+:10-:30 coach delivers main message (clear, concise)
+:30-:50 tactical adjustments
+:50-:60 final emphasis, energy boost, break
+
+keys: one main point. be calm. use player names. end with confidence.
+help me script common timeout situations in advance.
+
+my timeout tendencies: [what i usually do well or poorly]
+common game situations we face: [runs, late game, foul trouble, etc.]
+my team personality: [do they respond to fire or calm? leaders who speak up?]"><h2><span class="pnum">15.</span> Timeout Strategy Framework</h2><p class="usecase"><b>Use Case:</b> Maximize the impact of your 60-second timeouts.</p><h3>Why This Matters</h3><p>Most timeouts are wasted. Coaches use them to vent, players check their water, and 60 seconds evaporate. Sixty seconds is enough time to change the game if you know what you're doing with it.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-timeout-framework" type="button">Copy</button><pre>Help me create a timeout framework so I am always intentional.
+
+TIMEOUT CATEGORIES:
+Momentum Timeout: stopping opponent run, reset energy
+Strategic Timeout: making adjustments, changing what is not working
+End of Quarter or Half: maximizing possession, execution, clock management
+Late Game: crunch time execution, trust, mental toughness
+
+TIMEOUT STRUCTURE (60 seconds):
+:00-:10 Players hydrate, catch breath, get to huddle
+:10-:30 Coach delivers main message (clear, concise)
+:30-:50 Tactical adjustments
+:50-:60 Final emphasis, energy boost, break
+
+KEYS: One main point. Be calm. Use player names. End with confidence.
+Help me script common timeout situations in advance.
+
+My timeout tendencies: [what I usually do well or poorly]
+Common game situations we face: [runs, late game, foul trouble, etc.]
+My team personality: [do they respond to fire or calm? leaders who speak up?]</pre><template id="tpl-timeout-framework">Help me create a timeout framework so I am always intentional.
+
+TIMEOUT CATEGORIES:
+Momentum Timeout: stopping opponent run, reset energy
+Strategic Timeout: making adjustments, changing what is not working
+End of Quarter or Half: maximizing possession, execution, clock management
+Late Game: crunch time execution, trust, mental toughness
+
+TIMEOUT STRUCTURE (60 seconds):
+:00-:10 Players hydrate, catch breath, get to huddle
+:10-:30 Coach delivers main message (clear, concise)
+:30-:50 Tactical adjustments
+:50-:60 Final emphasis, energy boost, break
+
+KEYS: One main point. Be calm. Use player names. End with confidence.
+Help me script common timeout situations in advance.
+
+My timeout tendencies: [what I usually do well or poorly]
+Common game situations we face: [runs, late game, foul trouble, etc.]
+My team personality: [do they respond to fire or calm? leaders who speak up?]</template></div><h3>What Good Output Looks Like</h3><div class="good">A framework with scripted language for the most common timeout situations. You should get specific phrases like "Down 6, two minutes left, we need a stop and a quick basket."</div><h3>How to Iterate</h3><p><b>If you want game-specific scripts:</b> &ldquo;Now give me the exact timeout script for these 4 situations.&rdquo;</p><p><b>If you talk too much:</b> &ldquo;Make my talking shorter. Players check out after 15 seconds.&rdquo;</p><p><b>If you want bench reminders:</b> &ldquo;Give me the 3-word reminders I should yell from the bench between timeouts.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Practice timeouts in scrimmages. Stop the action, call a timeout, run the framework. By the time you're in a real game, the structure is muscle memory.</div></article><section class="part" id="part-VI"><div class="kicker">PART VI</div><h2>HALFTIME AND POST-GAME</h2><p class="tagline">Make every break count and respond with intention</p></section><article class="prompt" id="prompt-halftime" data-search="halftime speech and adjustment framework maximize your 10 to 15 minutes at halftime. halftime is the most misused 15 minutes in basketball. coaches walk in hot, talk for 12 minutes, and send players out confused. the best halftimes have a clear structure: settle, identify, adjust, motivate. help me structure halftime effectively for any situation.
+
+halftime structure (15 minutes):
+minutes 1-3: initial break, water, settle in (do not ambush players)
+minutes 4-8: film or stats - what is working, what is hurting us
+minutes 9-12: adjustments - defensive changes, offensive changes, matchups
+minutes 13-15: motivation and send-off
+
+situational messages:
+if winning: they will make a run. here is how we respond. stay aggressive.
+if losing: we are right here. win the first 4 minutes of this half.
+if close: this is what we work for. we are built for this.
+
+pitfalls: talking too long, too many adjustments, killing confidence
+
+my halftime tendencies: [do i talk too long? get too emotional?]
+our team right now: [where we are, recent results, morale]
+my biggest halftime challenge: [staying calm, prioritizing, motivating]"><h2><span class="pnum">16.</span> Halftime Speech and Adjustment Framework</h2><p class="usecase"><b>Use Case:</b> Maximize your 10 to 15 minutes at halftime.</p><h3>Why This Matters</h3><p>Halftime is the most misused 15 minutes in basketball. Coaches walk in hot, talk for 12 minutes, and send players out confused. The best halftimes have a clear structure: settle, identify, adjust, motivate.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-halftime" type="button">Copy</button><pre>Help me structure halftime effectively for any situation.
+
+HALFTIME STRUCTURE (15 minutes):
+Minutes 1-3: Initial break, water, settle in (do not ambush players)
+Minutes 4-8: Film or stats - what is working, what is hurting us
+Minutes 9-12: Adjustments - defensive changes, offensive changes, matchups
+Minutes 13-15: Motivation and send-off
+
+SITUATIONAL MESSAGES:
+If Winning: They will make a run. Here is how we respond. Stay aggressive.
+If Losing: We are right here. Win the first 4 minutes of this half.
+If Close: This is what we work for. We are built for this.
+
+PITFALLS: Talking too long, too many adjustments, killing confidence
+
+My halftime tendencies: [Do I talk too long? Get too emotional?]
+Our team right now: [where we are, recent results, morale]
+My biggest halftime challenge: [staying calm, prioritizing, motivating]</pre><template id="tpl-halftime">Help me structure halftime effectively for any situation.
+
+HALFTIME STRUCTURE (15 minutes):
+Minutes 1-3: Initial break, water, settle in (do not ambush players)
+Minutes 4-8: Film or stats - what is working, what is hurting us
+Minutes 9-12: Adjustments - defensive changes, offensive changes, matchups
+Minutes 13-15: Motivation and send-off
+
+SITUATIONAL MESSAGES:
+If Winning: They will make a run. Here is how we respond. Stay aggressive.
+If Losing: We are right here. Win the first 4 minutes of this half.
+If Close: This is what we work for. We are built for this.
+
+PITFALLS: Talking too long, too many adjustments, killing confidence
+
+My halftime tendencies: [Do I talk too long? Get too emotional?]
+Our team right now: [where we are, recent results, morale]
+My biggest halftime challenge: [staying calm, prioritizing, motivating]</template></div><h3>What Good Output Looks Like</h3><div class="good">A minute-by-minute halftime structure with specific scripts for winning, losing, and close games. The output should give you words for the hard moments, not just frameworks.</div><h3>How to Iterate</h3><p><b>If you want to limit adjustments:</b> &ldquo;Force me to pick only 1 offensive adjustment and 1 defensive adjustment.&rdquo;</p><p><b>If you want a calm-down version:</b> &ldquo;Give me a halftime structure for when I'm angry and need to slow myself down.&rdquo;</p><p><b>If you want a quick reset:</b> &ldquo;Now give me a 90-second halftime version for when the team is unraveling.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Spend the first 3 minutes saying nothing. Let players hydrate. The worst halftime mistakes happen in minute 1 when emotion is still running the show.</div></article><article class="prompt" id="prompt-post-game" data-search="post-game immediate response framework what to say right after the game. post-game is when coaches do the most damage. win, you go too soft. lose, you go too hard. either way, you say things you regret. help me prepare post-game responses so i am intentional, not emotional.
+
+scenario 1 - convincing win:
+acknowledge performance, credit preparation, perspective, avoid complacency
+
+scenario 2 - close win:
+acknowledge adversity, credit winning plays, learning opportunities
+
+scenario 3 - close loss (heartbreaker):
+acknowledge hurt, credit effort, perspective and growth, resilience message
+
+scenario 4 - bad loss:
+honest but brief. we will talk more tomorrow. everyone shares responsibility.
+
+principles: keep it brief (2-5 min), read the room, model composure,
+always end with support, even when disappointed
+
+my emotional triggers after games: [what makes me say things i regret]
+my team this season: [maturity level, how they handle adversity]
+a past post-game moment i wish i handled differently: [describe if
+applicable]"><h2><span class="pnum">17.</span> Post-Game Immediate Response Framework</h2><p class="usecase"><b>Use Case:</b> What to say right after the game.</p><h3>Why This Matters</h3><p>Post-game is when coaches do the most damage. Win, you go too soft. Lose, you go too hard. Either way, you say things you regret.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-post-game" type="button">Copy</button><pre>Help me prepare post-game responses so I am intentional, not emotional.
+
+SCENARIO 1 - CONVINCING WIN:
+Acknowledge performance, credit preparation, perspective, avoid complacency
+
+SCENARIO 2 - CLOSE WIN:
+Acknowledge adversity, credit winning plays, learning opportunities
+
+SCENARIO 3 - CLOSE LOSS (heartbreaker):
+Acknowledge hurt, credit effort, perspective and growth, resilience message
+
+SCENARIO 4 - BAD LOSS:
+Honest but brief. We will talk more tomorrow. Everyone shares responsibility.
+
+PRINCIPLES: Keep it brief (2-5 min), read the room, model composure,
+always end with support, even when disappointed
+
+My emotional triggers after games: [what makes me say things I regret]
+My team this season: [maturity level, how they handle adversity]
+A past post-game moment I wish I handled differently: [describe if
+applicable]</pre><template id="tpl-post-game">Help me prepare post-game responses so I am intentional, not emotional.
+
+SCENARIO 1 - CONVINCING WIN:
+Acknowledge performance, credit preparation, perspective, avoid complacency
+
+SCENARIO 2 - CLOSE WIN:
+Acknowledge adversity, credit winning plays, learning opportunities
+
+SCENARIO 3 - CLOSE LOSS (heartbreaker):
+Acknowledge hurt, credit effort, perspective and growth, resilience message
+
+SCENARIO 4 - BAD LOSS:
+Honest but brief. We will talk more tomorrow. Everyone shares responsibility.
+
+PRINCIPLES: Keep it brief (2-5 min), read the room, model composure,
+always end with support, even when disappointed
+
+My emotional triggers after games: [what makes me say things I regret]
+My team this season: [maturity level, how they handle adversity]
+A past post-game moment I wish I handled differently: [describe if
+applicable]</template></div><h3>What Good Output Looks Like</h3><div class="good">Four short scripts (2 to 5 minutes each) you could deliver in the locker room. The bad loss script should be the shortest.</div><h3>How to Iterate</h3><p><b>If a script is too long:</b> &ldquo;Cut this to 2 minutes max. After a tough game, players don't hear past minute 3.&rdquo;</p><p><b>If you want a calmer voice:</b> &ldquo;Rewrite this in a calmer tone. I tend to be too fired up post-game.&rdquo;</p><p><b>If you want to delay tough talk:</b> &ldquo;Now give me what I should say IN the locker room versus what I save for the next day.&rdquo;</p><div class="tip"><b>COACH TIP:</b> After a bad loss: short, honest, end with support, save the real conversation for tomorrow. Most of what you say after a bad loss gets remembered as anger, not lessons.</div></article><article class="prompt" id="prompt-film-review" data-search="film review session framework make film sessions productive, not just critical. most film sessions are coaches yelling at clips while players check out. a good film session balances praise with critique, asks more than it tells, and ends with energy. help me structure film review sessions that improve without destroying
+confidence.
+
+structure:
+opening (5 min): set tone, identify focus areas
+what we did well (10-15 min): 5-7 good clips, spread praise, explain why
+areas to improve (15-20 min): show breakdowns, explain why not just who,
+ask players what they see, show the correct way after the mistake
+finish strong (5-10 min): winning plays, connect to next opponent
+
+rules: use specific examples, show same player doing it wrong then right,
+ask questions, do not embarrass publicly, do not dwell without solutions
+
+individual film: when 1-on-1 is better, critiquing without destroying
+confidence
+
+my team context: [age group, attention span, how they respond to film]
+our film setup: [hudl? projector? how much film access?]
+players who need individual film sessions: [names, why, what to address]"><h2><span class="pnum">18.</span> Film Review Session Framework</h2><p class="usecase"><b>Use Case:</b> Make film sessions productive, not just critical.</p><h3>Why This Matters</h3><p>Most film sessions are coaches yelling at clips while players check out. A good film session balances praise with critique, asks more than it tells, and ends with energy.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-film-review" type="button">Copy</button><pre>Help me structure film review sessions that improve without destroying
+confidence.
+
+STRUCTURE:
+Opening (5 min): Set tone, identify focus areas
+What We Did Well (10-15 min): 5-7 good clips, spread praise, explain WHY
+Areas to Improve (15-20 min): Show breakdowns, explain WHY not just WHO,
+ask players what they see, show the correct way after the mistake
+Finish Strong (5-10 min): Winning plays, connect to next opponent
+
+RULES: Use specific examples, show same player doing it wrong then right,
+ask questions, do not embarrass publicly, do not dwell without solutions
+
+INDIVIDUAL FILM: When 1-on-1 is better, critiquing without destroying
+confidence
+
+My team context: [age group, attention span, how they respond to film]
+Our film setup: [Hudl? projector? How much film access?]
+Players who need individual film sessions: [names, why, what to address]</pre><template id="tpl-film-review">Help me structure film review sessions that improve without destroying
+confidence.
+
+STRUCTURE:
+Opening (5 min): Set tone, identify focus areas
+What We Did Well (10-15 min): 5-7 good clips, spread praise, explain WHY
+Areas to Improve (15-20 min): Show breakdowns, explain WHY not just WHO,
+ask players what they see, show the correct way after the mistake
+Finish Strong (5-10 min): Winning plays, connect to next opponent
+
+RULES: Use specific examples, show same player doing it wrong then right,
+ask questions, do not embarrass publicly, do not dwell without solutions
+
+INDIVIDUAL FILM: When 1-on-1 is better, critiquing without destroying
+confidence
+
+My team context: [age group, attention span, how they respond to film]
+Our film setup: [Hudl? projector? How much film access?]
+Players who need individual film sessions: [names, why, what to address]</template></div><h3>What Good Output Looks Like</h3><div class="good">A session structure with specific time blocks and talking points. The output should include discussion questions to use with players (not just things to tell them).</div><h3>How to Iterate</h3><p><b>If it's too long:</b> &ldquo;Cut the session to 30 minutes. Players won't focus longer than that.&rdquo;</p><p><b>If you want more questions:</b> &ldquo;Replace half of my talking with questions to the players.&rdquo;</p><p><b>If you want individual film:</b> &ldquo;Now give me a structure for a 15-minute one-on-one film session.&rdquo;</p><div class="tip"><b>COACH TIP:</b> End every film session with a winning play. Always. Even after a bad loss. The last thing they see should be evidence that they can do this. Memory is shaped by endings.</div></article><section class="part" id="part-VII"><div class="kicker">PART VII</div><h2>OFF-SEASON PROGRAM BUILDING</h2><p class="tagline">Championship teams are built between seasons</p></section><article class="prompt" id="prompt-off-season-plan" data-search="off-season development plan structure a productive off-season for growth. championship teams aren&#x27;t built in november. they&#x27;re built in may, june, and july. if you don&#x27;t plan it, the off-season disappears. help me create a comprehensive off-season plan.
+
+phase 1 - post-season break (2-4 weeks): rest, recovery, season evaluation
+phase 2 - spring (april-may): skill workouts 2-3x/week, strength program,
+open gym (player-led), team bonding, leadership development
+phase 3 - summer (june-july): team workouts 3-4x/week, summer league,
+strength training, speed and agility, nutrition, college exposure events
+phase 4 - pre-season prep (august): increased intensity, chemistry,
+system installation, leadership structure, role clarity
+
+measuring progress: pre and post testing, skill assessments, leadership
+growth
+
+my program resources: [gym access, weight room, budget, trainer availability]
+number of returning players: [how many, what positions, who are future
+leaders]
+biggest off-season priorities: [what we need most based on last season]
+realistic commitment level: [how often can players realistically show up?]"><h2><span class="pnum">19.</span> Off-Season Development Plan</h2><p class="usecase"><b>Use Case:</b> Structure a productive off-season for growth.</p><h3>Why This Matters</h3><p>Championship teams aren't built in November. They're built in May, June, and July. If you don't plan it, the off-season disappears.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-off-season-plan" type="button">Copy</button><pre>Help me create a comprehensive off-season plan.
+
+PHASE 1 - POST-SEASON BREAK (2-4 weeks): Rest, recovery, season evaluation
+PHASE 2 - SPRING (April-May): Skill workouts 2-3x/week, strength program,
+open gym (player-led), team bonding, leadership development
+PHASE 3 - SUMMER (June-July): Team workouts 3-4x/week, summer league,
+strength training, speed and agility, nutrition, college exposure events
+PHASE 4 - PRE-SEASON PREP (August): Increased intensity, chemistry,
+system installation, leadership structure, role clarity
+
+MEASURING PROGRESS: Pre and post testing, skill assessments, leadership
+growth
+
+My program resources: [gym access, weight room, budget, trainer availability]
+Number of returning players: [how many, what positions, who are future
+leaders]
+Biggest off-season priorities: [what we need most based on last season]
+Realistic commitment level: [how often can players realistically show up?]</pre><template id="tpl-off-season-plan">Help me create a comprehensive off-season plan.
+
+PHASE 1 - POST-SEASON BREAK (2-4 weeks): Rest, recovery, season evaluation
+PHASE 2 - SPRING (April-May): Skill workouts 2-3x/week, strength program,
+open gym (player-led), team bonding, leadership development
+PHASE 3 - SUMMER (June-July): Team workouts 3-4x/week, summer league,
+strength training, speed and agility, nutrition, college exposure events
+PHASE 4 - PRE-SEASON PREP (August): Increased intensity, chemistry,
+system installation, leadership structure, role clarity
+
+MEASURING PROGRESS: Pre and post testing, skill assessments, leadership
+growth
+
+My program resources: [gym access, weight room, budget, trainer availability]
+Number of returning players: [how many, what positions, who are future
+leaders]
+Biggest off-season priorities: [what we need most based on last season]
+Realistic commitment level: [how often can players realistically show up?]</template></div><h3>What Good Output Looks Like</h3><div class="good">A four-phase plan with weekly schedules, measurable goals, and clear priorities. The plan should match your actual resources, not an idealized version.</div><h3>How to Iterate</h3><p><b>If it's too aggressive:</b> &ldquo;Adjust this for players who realistically show up twice a week, not five.&rdquo;</p><p><b>If you want a player handout:</b> &ldquo;Now give me a one-page summary I can hand to each player.&rdquo;</p><p><b>If you need parent communication:</b> &ldquo;Now write a short email to parents explaining the plan.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Cancel anything in the plan that fewer than 50% of your players will show up to. An empty open gym is worse than no open gym. Plan for the team you have, not the team you wish you had.</div></article><article class="prompt" id="prompt-summer-strategy" data-search="summer camp and exposure strategy help players maximize summer basketball. summer is when families spend a lot of money on the wrong things. bad camps. wrong aau teams. burnout. your job is to help them make smart choices. help me guide players and families on summer basketball.
+
+camp types:
+team camps: bonding, competition (1-2 per summer)
+skill development camps: individual improvement (1-2 per summer)
+college showcase camps: recruiting exposure (2-4 for serious prospects)
+
+aau guidance: choose the program carefully. quality over quantity.
+do not sacrifice high school relationships.
+
+building recruiting profile: highlight film, recruiting profile,
+camps at target schools, coach communication
+
+family communication: realistic assessment, cost vs. benefit, avoiding
+burnout
+
+players with college potential: [names, grades, realistic level]
+aau situation in our area: [which programs, quality, relationship with them]
+budget reality for our families: [can most afford camps? need scholarships?]
+my biggest concern about summer basketball: [burnout, bad coaching, loyalty,
+etc.]"><h2><span class="pnum">20.</span> Summer Camp and Exposure Strategy</h2><p class="usecase"><b>Use Case:</b> Help players maximize summer basketball.</p><h3>Why This Matters</h3><p>Summer is when families spend a lot of money on the wrong things. Bad camps. Wrong AAU teams. Burnout. Your job is to help them make smart choices.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-summer-strategy" type="button">Copy</button><pre>Help me guide players and families on summer basketball.
+
+CAMP TYPES:
+Team Camps: bonding, competition (1-2 per summer)
+Skill Development Camps: individual improvement (1-2 per summer)
+College Showcase Camps: recruiting exposure (2-4 for serious prospects)
+
+AAU GUIDANCE: Choose the program carefully. Quality over quantity.
+Do not sacrifice high school relationships.
+
+BUILDING RECRUITING PROFILE: Highlight film, recruiting profile,
+camps at target schools, coach communication
+
+FAMILY COMMUNICATION: Realistic assessment, cost vs. benefit, avoiding
+burnout
+
+Players with college potential: [names, grades, realistic level]
+AAU situation in our area: [which programs, quality, relationship with them]
+Budget reality for our families: [Can most afford camps? need scholarships?]
+My biggest concern about summer basketball: [burnout, bad coaching, loyalty,
+etc.]</pre><template id="tpl-summer-strategy">Help me guide players and families on summer basketball.
+
+CAMP TYPES:
+Team Camps: bonding, competition (1-2 per summer)
+Skill Development Camps: individual improvement (1-2 per summer)
+College Showcase Camps: recruiting exposure (2-4 for serious prospects)
+
+AAU GUIDANCE: Choose the program carefully. Quality over quantity.
+Do not sacrifice high school relationships.
+
+BUILDING RECRUITING PROFILE: Highlight film, recruiting profile,
+camps at target schools, coach communication
+
+FAMILY COMMUNICATION: Realistic assessment, cost vs. benefit, avoiding
+burnout
+
+Players with college potential: [names, grades, realistic level]
+AAU situation in our area: [which programs, quality, relationship with them]
+Budget reality for our families: [Can most afford camps? need scholarships?]
+My biggest concern about summer basketball: [burnout, bad coaching, loyalty,
+etc.]</template></div><h3>What Good Output Looks Like</h3><div class="good">A guide that gives families a clear framework for deciding which camps to attend, which AAU programs to consider, and how to balance basketball with rest.</div><h3>How to Iterate</h3><p><b>If it's too generic:</b> &ldquo;Make this specific to a [grade] [position] who is realistically a [D2/D3/JUCO/walk-on] level player.&rdquo;</p><p><b>If you want a parent version:</b> &ldquo;Now write this as a one-page letter I can email to parents in March.&rdquo;</p><p><b>If you want talking points:</b> &ldquo;Give me 5 questions a family should ask before signing up for any summer camp.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Have one direct summer conversation with each family by mid-March. The good decisions get made in February. By April, families have already committed to things they'll regret.</div></article><section class="part" id="part-VIII"><div class="kicker">PART VIII</div><h2>TEAM BUILDING AND LEADERSHIP</h2><p class="tagline">Build genuine connections and develop leaders who drive culture</p></section><article class="prompt" id="prompt-team-bonding" data-search="team bonding activities library build genuine relationships beyond basketball. bonding doesn&#x27;t happen in pre-game huddles. it happens in small moments off the court. teams that genuinely like each other defend harder, share the ball more, and stay together in tough games. bonding is competitive advantage. help me create team bonding activities that actually work.
+
+early season: team dinners, escape rooms, community service, scavenger
+hunts
+in-season: post-game meals, film nights, team breakfast, video game
+tournaments
+leadership: book study, observe other teams, plan activities, mentor
+younger players
+adversity: tough workouts with reward, open conversation circles, guest
+speakers
+
+questions for deeper connection:
+what is one thing people do not know about you?
+who had the biggest impact on your basketball journey?
+what do you need from your teammates to be your best?
+
+pitfalls: do not force it, respect introverts, make it inclusive
+
+my team personality: [loud or quiet, tight-knit or cliques]
+team size and makeup: [how many players, grade breakdown]
+past bonding that worked: [anything that clicked before]
+past bonding that flopped: [what felt forced or fell flat]"><h2><span class="pnum">21.</span> Team Bonding Activities Library</h2><p class="usecase"><b>Use Case:</b> Build genuine relationships beyond basketball.</p><h3>Why This Matters</h3><p>Bonding doesn't happen in pre-game huddles. It happens in small moments off the court. Teams that genuinely like each other defend harder, share the ball more, and stay together in tough games. Bonding is competitive advantage.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-team-bonding" type="button">Copy</button><pre>Help me create team bonding activities that actually work.
+
+EARLY SEASON: Team dinners, escape rooms, community service, scavenger
+hunts
+IN-SEASON: Post-game meals, film nights, team breakfast, video game
+tournaments
+LEADERSHIP: Book study, observe other teams, plan activities, mentor
+younger players
+ADVERSITY: Tough workouts with reward, open conversation circles, guest
+speakers
+
+QUESTIONS FOR DEEPER CONNECTION:
+What is one thing people do not know about you?
+Who had the biggest impact on your basketball journey?
+What do you need from your teammates to be your best?
+
+PITFALLS: Do not force it, respect introverts, make it inclusive
+
+My team personality: [loud or quiet, tight-knit or cliques]
+Team size and makeup: [how many players, grade breakdown]
+Past bonding that worked: [anything that clicked before]
+Past bonding that flopped: [what felt forced or fell flat]</pre><template id="tpl-team-bonding">Help me create team bonding activities that actually work.
+
+EARLY SEASON: Team dinners, escape rooms, community service, scavenger
+hunts
+IN-SEASON: Post-game meals, film nights, team breakfast, video game
+tournaments
+LEADERSHIP: Book study, observe other teams, plan activities, mentor
+younger players
+ADVERSITY: Tough workouts with reward, open conversation circles, guest
+speakers
+
+QUESTIONS FOR DEEPER CONNECTION:
+What is one thing people do not know about you?
+Who had the biggest impact on your basketball journey?
+What do you need from your teammates to be your best?
+
+PITFALLS: Do not force it, respect introverts, make it inclusive
+
+My team personality: [loud or quiet, tight-knit or cliques]
+Team size and makeup: [how many players, grade breakdown]
+Past bonding that worked: [anything that clicked before]
+Past bonding that flopped: [what felt forced or fell flat]</template></div><h3>What Good Output Looks Like</h3><div class="good">A list of activities with notes on which fit your team's personality, when in the season to use them, and which to skip.</div><h3>How to Iterate</h3><p><b>If activities feel generic:</b> &ldquo;Filter these for a quiet team that doesn't love forced bonding.&rdquo;</p><p><b>If you want a season calendar:</b> &ldquo;Now lay out one bonding activity per month from October to March.&rdquo;</p><p><b>If you need budget options:</b> &ldquo;Filter this for activities that cost under $5 per player or are free.&rdquo;</p><div class="tip"><b>COACH TIP:</b> The best bonding moment of the year is usually unplanned. Your job isn't to create magic. It's to create the conditions where magic can happen. Schedule the time. Let the team write the rest.</div></article><article class="prompt" id="prompt-captains" data-search="captain and leadership structure development empower player leaders to drive culture. if you&#x27;re the only voice holding standards, your team will only meet standards when you&#x27;re watching. most coaches name captains. few actually develop them. help me develop a leadership structure that empowers players to lead.
+
+selecting captains: coach selection vs. team vote vs. combination?
+criteria: character, work ethic, communication, accountability, respect
+
+responsibilities:
+before practice: arrive early, set tone, check in with teammates
+during practice: model effort, vocal leadership, hold accountable
+during games: bench energy, communication, respond to adversity first
+off-court: academic standard-bearer, plan activities, address conflicts
+
+captain development: regular meetings, leadership training, scenario
+practice
+
+leadership tiers:
+captains (2-3): overall leadership, coach collaboration
+leadership council (5-7): support captains, class representatives
+
+my current captain candidates: [names, strengths, concerns about each]
+past leadership issues: [have captains struggled before? how?]
+my team dynamic: [who do players naturally follow?]
+my leadership style as a coach: [hands-on, empower players, mix of both]"><h2><span class="pnum">22.</span> Captain and Leadership Structure Development</h2><p class="usecase"><b>Use Case:</b> Empower player leaders to drive culture.</p><h3>Why This Matters</h3><p>If you're the only voice holding standards, your team will only meet standards when you're watching. Most coaches name captains. Few actually develop them.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-captains" type="button">Copy</button><pre>Help me develop a leadership structure that empowers players to lead.
+
+SELECTING CAPTAINS: Coach selection vs. team vote vs. combination?
+Criteria: character, work ethic, communication, accountability, respect
+
+RESPONSIBILITIES:
+Before Practice: Arrive early, set tone, check in with teammates
+During Practice: Model effort, vocal leadership, hold accountable
+During Games: Bench energy, communication, respond to adversity first
+Off-Court: Academic standard-bearer, plan activities, address conflicts
+
+CAPTAIN DEVELOPMENT: Regular meetings, leadership training, scenario
+practice
+
+LEADERSHIP TIERS:
+Captains (2-3): Overall leadership, coach collaboration
+Leadership Council (5-7): Support captains, class representatives
+
+My current captain candidates: [names, strengths, concerns about each]
+Past leadership issues: [Have captains struggled before? How?]
+My team dynamic: [Who do players naturally follow?]
+My leadership style as a coach: [hands-on, empower players, mix of both]</pre><template id="tpl-captains">Help me develop a leadership structure that empowers players to lead.
+
+SELECTING CAPTAINS: Coach selection vs. team vote vs. combination?
+Criteria: character, work ethic, communication, accountability, respect
+
+RESPONSIBILITIES:
+Before Practice: Arrive early, set tone, check in with teammates
+During Practice: Model effort, vocal leadership, hold accountable
+During Games: Bench energy, communication, respond to adversity first
+Off-Court: Academic standard-bearer, plan activities, address conflicts
+
+CAPTAIN DEVELOPMENT: Regular meetings, leadership training, scenario
+practice
+
+LEADERSHIP TIERS:
+Captains (2-3): Overall leadership, coach collaboration
+Leadership Council (5-7): Support captains, class representatives
+
+My current captain candidates: [names, strengths, concerns about each]
+Past leadership issues: [Have captains struggled before? How?]
+My team dynamic: [Who do players naturally follow?]
+My leadership style as a coach: [hands-on, empower players, mix of both]</template></div><h3>What Good Output Looks Like</h3><div class="good">A clear leadership structure with selection criteria, defined responsibilities, and a development plan. The output should include scenarios to practice with captains.</div><h3>How to Iterate</h3><p><b>If you want captain training:</b> &ldquo;Now give me 5 scenarios I can role-play with my captains so they're ready before the season.&rdquo;</p><p><b>If you want a captain meeting agenda:</b> &ldquo;Create an agenda for a 30-minute weekly captains' meeting.&rdquo;</p><p><b>If selection is hard:</b> &ldquo;Help me choose between [two players] for captain. Walk through the trade-offs.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Meet with your captains weekly. Not about basketball. About leadership. The 20 minutes you spend developing them is the highest-leverage time of the season.</div></article><section class="part" id="part-IX"><div class="kicker">PART IX</div><h2>MENTAL TRAINING AND SPORTS PSYCHOLOGY</h2><p class="tagline">The mental game separates good teams from great ones</p></section><article class="prompt" id="prompt-pre-game-mental" data-search="pre-game mental preparation routine help players arrive mentally ready to compete. most players show up to games with their bodies warm and their minds scattered. the mental game decides close games, and most teams never train it. help me teach my players a pre-game mental preparation routine.
+
+routine (60-90 min before tip):
+step 1 - arrival: personal zone-in time, physical preparation
+step 2 - team warm-up: physical readiness + team connection
+step 3 - individual prep: shooting routine, visualization, self-talk
+step 4 - pre-game meeting: keys, tactical reminders, motivation
+step 5 - tip-off ready: loose, warm, focused, confident, aggressive
+
+mental skills to teach:
+visualization: see yourself making the play before you do it
+self-talk: trust my shot, make the read, i am ready for this
+breathing: deep breath routines, free throw rituals
+focus control: control effort and attitude, let go of refs and outcome
+
+different player needs: too amped (calming), too relaxed (intensity),
+nervous (confidence)
+
+my team age and maturity level: [freshman, varsity, mix]
+players who get too nervous before games: [names, what you have noticed]
+players who do not take pre-game seriously enough: [names]
+current pre-game routine: [what we do now, what is working]"><h2><span class="pnum">23.</span> Pre-Game Mental Preparation Routine</h2><p class="usecase"><b>Use Case:</b> Help players arrive mentally ready to compete.</p><h3>Why This Matters</h3><p>Most players show up to games with their bodies warm and their minds scattered. The mental game decides close games, and most teams never train it.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-pre-game-mental" type="button">Copy</button><pre>Help me teach my players a pre-game mental preparation routine.
+
+ROUTINE (60-90 min before tip):
+Step 1 - Arrival: Personal zone-in time, physical preparation
+Step 2 - Team Warm-Up: Physical readiness + team connection
+Step 3 - Individual Prep: Shooting routine, visualization, self-talk
+Step 4 - Pre-Game Meeting: Keys, tactical reminders, motivation
+Step 5 - Tip-Off Ready: Loose, warm, focused, confident, aggressive
+
+MENTAL SKILLS TO TEACH:
+Visualization: See yourself making the play before you do it
+Self-Talk: Trust my shot, Make the read, I am ready for this
+Breathing: Deep breath routines, free throw rituals
+Focus Control: Control effort and attitude, let go of refs and outcome
+
+DIFFERENT PLAYER NEEDS: Too amped (calming), too relaxed (intensity),
+nervous (confidence)
+
+My team age and maturity level: [freshman, varsity, mix]
+Players who get too nervous before games: [names, what you have noticed]
+Players who do not take pre-game seriously enough: [names]
+Current pre-game routine: [what we do now, what is working]</pre><template id="tpl-pre-game-mental">Help me teach my players a pre-game mental preparation routine.
+
+ROUTINE (60-90 min before tip):
+Step 1 - Arrival: Personal zone-in time, physical preparation
+Step 2 - Team Warm-Up: Physical readiness + team connection
+Step 3 - Individual Prep: Shooting routine, visualization, self-talk
+Step 4 - Pre-Game Meeting: Keys, tactical reminders, motivation
+Step 5 - Tip-Off Ready: Loose, warm, focused, confident, aggressive
+
+MENTAL SKILLS TO TEACH:
+Visualization: See yourself making the play before you do it
+Self-Talk: Trust my shot, Make the read, I am ready for this
+Breathing: Deep breath routines, free throw rituals
+Focus Control: Control effort and attitude, let go of refs and outcome
+
+DIFFERENT PLAYER NEEDS: Too amped (calming), too relaxed (intensity),
+nervous (confidence)
+
+My team age and maturity level: [freshman, varsity, mix]
+Players who get too nervous before games: [names, what you have noticed]
+Players who do not take pre-game seriously enough: [names]
+Current pre-game routine: [what we do now, what is working]</template></div><h3>What Good Output Looks Like</h3><div class="good">A 60 to 90 minute routine your players can execute, with guidance for different personality types (nervous kids vs. kids who don't take it seriously).</div><h3>How to Iterate</h3><p><b>If you want a player handout:</b> &ldquo;Now give me a one-page handout I can give players to follow on game day.&rdquo;</p><p><b>If routines vary by player:</b> &ldquo;Create separate versions for nervous players vs. players who need to get amped up.&rdquo;</p><p><b>If you want simpler:</b> &ldquo;Strip this down to 5 simple things every player should do in the 30 minutes before tip.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Teach the routine in pre-season practices. By the time the regular season starts, it's automatic. Game day shouldn't be the first time players try to visualize.</div></article><article class="prompt" id="prompt-mental-toughness" data-search="in-game mental toughness development help players respond to adversity during games. adversity is the rule, not the exception. mentally tough players don&#x27;t avoid these moments. they have a trained response. mental toughness isn&#x27;t about being unfeeling. it&#x27;s about being unshakeable. help me teach my players mental toughness during games.
+
+adversity scenarios:
+player makes mistake: quick acknowledgment, immediate reset, next play
+bad call by official: quick reaction ok, immediate refocus, channel into
+defense
+opponent goes on run: next possession mentality, trust system, controlled
+urgency
+late game pressure: embrace the moment, aggressive confidence, trust
+preparation
+
+mental toughness mantras:
+next play (most important phrase in basketball)
+trust my work / i belong here / pressure is a privilege
+
+building in practice: down 5 with 2 min drills, consecutive free throws,
+fatigue + execution drills, high stakes scrimmages
+
+individual differences: competitive (channel fire), even-keeled
+(find triggers), emotionally fragile (small wins, extra encouragement)
+
+our biggest mental toughness challenge this season: [what breaks us down]
+players who struggle most with adversity: [names, patterns]
+players who are mentally tough (model for others): [names, what they do
+well]
+pressure situations where we have crumbled before: [specific examples]"><h2><span class="pnum">24.</span> In-Game Mental Toughness Development</h2><p class="usecase"><b>Use Case:</b> Help players respond to adversity during games.</p><h3>Why This Matters</h3><p>Adversity is the rule, not the exception. Mentally tough players don't avoid these moments. They have a trained response. Mental toughness isn't about being unfeeling. It's about being unshakeable.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-mental-toughness" type="button">Copy</button><pre>Help me teach my players mental toughness during games.
+
+ADVERSITY SCENARIOS:
+Player Makes Mistake: Quick acknowledgment, immediate reset, next play
+Bad Call by Official: Quick reaction OK, immediate refocus, channel into
+defense
+Opponent Goes on Run: Next possession mentality, trust system, controlled
+urgency
+Late Game Pressure: Embrace the moment, aggressive confidence, trust
+preparation
+
+MENTAL TOUGHNESS MANTRAS:
+Next play (most important phrase in basketball)
+Trust my work / I belong here / Pressure is a privilege
+
+BUILDING IN PRACTICE: Down 5 with 2 min drills, consecutive free throws,
+fatigue + execution drills, high stakes scrimmages
+
+INDIVIDUAL DIFFERENCES: Competitive (channel fire), even-keeled
+(find triggers), emotionally fragile (small wins, extra encouragement)
+
+Our biggest mental toughness challenge this season: [what breaks us down]
+Players who struggle most with adversity: [names, patterns]
+Players who are mentally tough (model for others): [names, what they do
+well]
+Pressure situations where we have crumbled before: [specific examples]</pre><template id="tpl-mental-toughness">Help me teach my players mental toughness during games.
+
+ADVERSITY SCENARIOS:
+Player Makes Mistake: Quick acknowledgment, immediate reset, next play
+Bad Call by Official: Quick reaction OK, immediate refocus, channel into
+defense
+Opponent Goes on Run: Next possession mentality, trust system, controlled
+urgency
+Late Game Pressure: Embrace the moment, aggressive confidence, trust
+preparation
+
+MENTAL TOUGHNESS MANTRAS:
+Next play (most important phrase in basketball)
+Trust my work / I belong here / Pressure is a privilege
+
+BUILDING IN PRACTICE: Down 5 with 2 min drills, consecutive free throws,
+fatigue + execution drills, high stakes scrimmages
+
+INDIVIDUAL DIFFERENCES: Competitive (channel fire), even-keeled
+(find triggers), emotionally fragile (small wins, extra encouragement)
+
+Our biggest mental toughness challenge this season: [what breaks us down]
+Players who struggle most with adversity: [names, patterns]
+Players who are mentally tough (model for others): [names, what they do
+well]
+Pressure situations where we have crumbled before: [specific examples]</template></div><h3>What Good Output Looks Like</h3><div class="good">A practical guide with specific drills, scripts, and mantras. The best output gives you things you can implement in tomorrow's practice, not just concepts.</div><h3>How to Iterate</h3><p><b>If you want practice drills:</b> &ldquo;Now give me 5 specific drills I can run in practice that build mental toughness under pressure.&rdquo;</p><p><b>If you want player-specific:</b> &ldquo;Now create a plan for [player] who tends to crumble after one mistake.&rdquo;</p><p><b>If you want a team mantra:</b> &ldquo;Help me pick one mantra my team will say after every mistake.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Pick one mental toughness phrase as a team mantra. Just one. Say it after every mistake in practice. Repetition builds the habit. Variety kills it.</div></article><section class="part" id="part-X"><div class="kicker">PART X</div><h2>MEDIA AND SOCIAL MEDIA</h2><p class="tagline">Build your brand and manage public presence intentionally</p></section><article class="prompt" id="prompt-social-media" data-search="social media and program brand strategy build your brand without creating liability. your program has a brand whether you manage it or not. smart programs control their narrative. sloppy ones become the post-game tweet that goes viral. i want to use social media to build our program brand.
+
+platform strategy: which platforms, the purpose of each, and who manages
+them
+
+content pillars: player spotlights, behind-the-scenes, game recaps,
+community service, alumni features, recruiting exposure
+
+what we never post: negative comments, embarrassing comparisons,
+out-of-context content, post-loss venting
+
+player guidelines: the grandmother test, college coaches are watching,
+consequences, positive ways to build a personal brand
+
+handling negative attention: when to respond vs. ignore, protect players
+
+post-game media: interview handling, template answers for wins and losses
+
+program context: [size, community interest, current presence, goals]"><h2><span class="pnum">25.</span> Social Media and Program Brand Strategy</h2><p class="usecase"><b>Use Case:</b> Build your brand without creating liability.</p><h3>Why This Matters</h3><p>Your program has a brand whether you manage it or not. Smart programs control their narrative. Sloppy ones become the post-game tweet that goes viral.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-social-media" type="button">Copy</button><pre>I want to use social media to build our program brand.
+
+PLATFORM STRATEGY: Which platforms, the purpose of each, and who manages
+them
+
+CONTENT PILLARS: Player spotlights, behind-the-scenes, game recaps,
+community service, alumni features, recruiting exposure
+
+WHAT WE NEVER POST: Negative comments, embarrassing comparisons,
+out-of-context content, post-loss venting
+
+PLAYER GUIDELINES: The grandmother test, college coaches are watching,
+consequences, positive ways to build a personal brand
+
+HANDLING NEGATIVE ATTENTION: When to respond vs. ignore, protect players
+
+POST-GAME MEDIA: Interview handling, template answers for wins and losses
+
+Program context: [size, community interest, current presence, goals]</pre><template id="tpl-social-media">I want to use social media to build our program brand.
+
+PLATFORM STRATEGY: Which platforms, the purpose of each, and who manages
+them
+
+CONTENT PILLARS: Player spotlights, behind-the-scenes, game recaps,
+community service, alumni features, recruiting exposure
+
+WHAT WE NEVER POST: Negative comments, embarrassing comparisons,
+out-of-context content, post-loss venting
+
+PLAYER GUIDELINES: The grandmother test, college coaches are watching,
+consequences, positive ways to build a personal brand
+
+HANDLING NEGATIVE ATTENTION: When to respond vs. ignore, protect players
+
+POST-GAME MEDIA: Interview handling, template answers for wins and losses
+
+Program context: [size, community interest, current presence, goals]</template></div><h3>What Good Output Looks Like</h3><div class="good">A strategy that includes a clear posting cadence, specific content ideas, and rules for what never gets posted. The output should also cover crisis response.</div><h3>How to Iterate</h3><p><b>If you want a content calendar:</b> &ldquo;Now lay out a sample 4-week content calendar with specific post ideas.&rdquo;</p><p><b>If you need crisis response:</b> &ldquo;Now give me a step-by-step plan for what to do if a player posts something controversial.&rdquo;</p><p><b>If you want to delegate:</b> &ldquo;Now create a one-page guide I can give to a parent volunteer who manages our social media.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Pick one platform and do it well rather than being mediocre on five. For most programs, that's Instagram. Twitter and TikTok are bonuses, not requirements.</div></article><article class="prompt" id="prompt-media-skills" data-search="teaching players media and interview skills prepare players to represent themselves and the program. most high school players have never been interviewed. the first time a microphone goes in their face, they freeze, ramble, or say something they regret. five minutes of preparation prevents a lot of cringe. help me teach my players interview and public representation skills.
+
+interview basics: eye contact, speak clearly, credit teammates first,
+be humble in victory, gracious in defeat, keep answers short
+
+template answers:
+after win: our team played well. we prepared and executed our game plan.
+after loss: credit to opponent. we will learn and get back to work.
+
+what to avoid: calling out teammates or coaches, complaining about refs,
+guaranteeing wins, oversharing personal information
+
+social media for recruits: your timeline is your resume,
+post highlights, training, academics, engage positively with programs
+
+player context: [which players need this, maturity level, media interest]"><h2><span class="pnum">26.</span> Teaching Players Media and Interview Skills</h2><p class="usecase"><b>Use Case:</b> Prepare players to represent themselves and the program.</p><h3>Why This Matters</h3><p>Most high school players have never been interviewed. The first time a microphone goes in their face, they freeze, ramble, or say something they regret. Five minutes of preparation prevents a lot of cringe.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-media-skills" type="button">Copy</button><pre>Help me teach my players interview and public representation skills.
+
+INTERVIEW BASICS: Eye contact, speak clearly, credit teammates first,
+be humble in victory, gracious in defeat, keep answers short
+
+TEMPLATE ANSWERS:
+After Win: Our team played well. We prepared and executed our game plan.
+After Loss: Credit to opponent. We will learn and get back to work.
+
+WHAT TO AVOID: Calling out teammates or coaches, complaining about refs,
+guaranteeing wins, oversharing personal information
+
+SOCIAL MEDIA FOR RECRUITS: Your timeline is your resume,
+post highlights, training, academics, engage positively with programs
+
+Player context: [which players need this, maturity level, media interest]</pre><template id="tpl-media-skills">Help me teach my players interview and public representation skills.
+
+INTERVIEW BASICS: Eye contact, speak clearly, credit teammates first,
+be humble in victory, gracious in defeat, keep answers short
+
+TEMPLATE ANSWERS:
+After Win: Our team played well. We prepared and executed our game plan.
+After Loss: Credit to opponent. We will learn and get back to work.
+
+WHAT TO AVOID: Calling out teammates or coaches, complaining about refs,
+guaranteeing wins, oversharing personal information
+
+SOCIAL MEDIA FOR RECRUITS: Your timeline is your resume,
+post highlights, training, academics, engage positively with programs
+
+Player context: [which players need this, maturity level, media interest]</template></div><h3>What Good Output Looks Like</h3><div class="good">A short training session you could run in 20 minutes with template answers, practice scenarios, and rules to follow.</div><h3>How to Iterate</h3><p><b>If you want practice scenarios:</b> &ldquo;Give me 5 mock interview questions I can ask my players to practice.&rdquo;</p><p><b>If you need it for a specific player:</b> &ldquo;Now create a quick guide for [player] who tends to overshare in interviews.&rdquo;</p><p><b>If you want recruit-specific:</b> &ldquo;Now adjust this for a player who's getting recruited and might be on camera at college visits.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Roleplay interviews in pre-season. You play the reporter. Hit them with the awkward questions. The first time a real reporter asks shouldn't be the first time they hear it.</div></article><section class="part" id="part-XI"><div class="kicker">PART XI</div><h2>DIFFICULT PERSONALITIES</h2><p class="tagline">Strategies for the players and parents who test your patience</p></section><article class="prompt" id="prompt-difficult-player" data-search="difficult player personality playbook strategies for coaching challenging attitudes. every roster has them. the talented kid who won&#x27;t commit. the negative voice. the kid whose parents have ruined them. this playbook gives you specific strategies for the personalities you&#x27;ll see every year. help me develop strategies for coaching difficult player personalities.
+
+personality types to address:
+the talented but uncommitted: incredible ability, inconsistent effort
+the negative or toxic influence: complains, eye-rolls, poisons attitudes
+the parent-influenced player: repeats parent complaints, entitled
+the low-confidence player: afraid of mistakes, shrinks in big moments
+the ball-hog or selfish player: over-dribbles, forces bad shots
+the team-first kid who does not play much: great attitude, limited skill
+
+for each type, i need:
+- signs and symptoms to recognize
+- strategy for reaching them
+- what does not work
+
+universal principles: every player needs to feel seen, heard, and valued.
+relationships first, correction second. consistent standards, flexible
+approach.
+
+help me assess: [describe specific players and behaviors]"><h2><span class="pnum">27.</span> Difficult Player Personality Playbook</h2><p class="usecase"><b>Use Case:</b> Strategies for coaching challenging attitudes.</p><h3>Why This Matters</h3><p>Every roster has them. The talented kid who won't commit. The negative voice. The kid whose parents have ruined them. This playbook gives you specific strategies for the personalities you'll see every year.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-difficult-player" type="button">Copy</button><pre>Help me develop strategies for coaching difficult player personalities.
+
+PERSONALITY TYPES TO ADDRESS:
+The Talented But Uncommitted: Incredible ability, inconsistent effort
+The Negative or Toxic Influence: Complains, eye-rolls, poisons attitudes
+The Parent-Influenced Player: Repeats parent complaints, entitled
+The Low-Confidence Player: Afraid of mistakes, shrinks in big moments
+The Ball-Hog or Selfish Player: Over-dribbles, forces bad shots
+The Team-First Kid Who Does Not Play Much: Great attitude, limited skill
+
+For each type, I need:
+- Signs and symptoms to recognize
+- Strategy for reaching them
+- What does NOT work
+
+UNIVERSAL PRINCIPLES: Every player needs to feel seen, heard, and valued.
+Relationships first, correction second. Consistent standards, flexible
+approach.
+
+Help me assess: [Describe specific players and behaviors]</pre><template id="tpl-difficult-player">Help me develop strategies for coaching difficult player personalities.
+
+PERSONALITY TYPES TO ADDRESS:
+The Talented But Uncommitted: Incredible ability, inconsistent effort
+The Negative or Toxic Influence: Complains, eye-rolls, poisons attitudes
+The Parent-Influenced Player: Repeats parent complaints, entitled
+The Low-Confidence Player: Afraid of mistakes, shrinks in big moments
+The Ball-Hog or Selfish Player: Over-dribbles, forces bad shots
+The Team-First Kid Who Does Not Play Much: Great attitude, limited skill
+
+For each type, I need:
+- Signs and symptoms to recognize
+- Strategy for reaching them
+- What does NOT work
+
+UNIVERSAL PRINCIPLES: Every player needs to feel seen, heard, and valued.
+Relationships first, correction second. Consistent standards, flexible
+approach.
+
+Help me assess: [Describe specific players and behaviors]</template></div><h3>What Good Output Looks Like</h3><div class="good">Specific strategies for each personality type with what works and what backfires. The output should be willing to tell you when a player needs to be cut or benched, not just managed.</div><h3>How to Iterate</h3><p><b>If it's too soft:</b> &ldquo;Be honest. Some players need to be cut or benched. Tell me when that's the right call.&rdquo;</p><p><b>If you want help with a specific player:</b> &ldquo;Now apply this to my player [name] who [behavior]. What do I do this week?&rdquo;</p><p><b>If you want a quick reference:</b> &ldquo;Now give me a one-page cheat sheet with the type, top sign, and the move that works.&rdquo;</p><div class="tip"><b>COACH TIP:</b> The talented but uncommitted player is the most addictive coaching project. Set a time limit. If they haven't shifted by [date], stop bending the program around them. One player isn't worth losing the team.</div></article><article class="prompt" id="prompt-difficult-parent" data-search="difficult parent management playbook navigate the most common parent situations. coaching kids is the easy part. coaching their parents is what makes you old. once you recognize the pattern, you can respond from a script instead of reacting from emotion. help me develop strategies for handling difficult parent situations.
+
+parent types:
+playing-time complainer: empathize, redirect to development, give
+benchmarks
+sideline coach: set expectations early, private conversation if it
+continues
+conspiracy theorist: stay factual, invite to watch practice, document
+helicopter or over-involved: set boundaries, empower the player to
+communicate
+the advocate (helpful): engage them, give roles, thank publicly
+
+crisis situations:
+parent threatens administration: stay calm, document, involve ad
+proactively
+parent confronts you after game: schedule time tomorrow. walk away if
+needed.
+parent tries to get you fired: document, communicate with admin, build
+allies.
+
+communication templates:
+response to playing time email
+response to angry post-game email
+
+help me prepare for: [describe specific parent situations]"><h2><span class="pnum">28.</span> Difficult Parent Management Playbook</h2><p class="usecase"><b>Use Case:</b> Navigate the most common parent situations.</p><h3>Why This Matters</h3><p>Coaching kids is the easy part. Coaching their parents is what makes you old. Once you recognize the pattern, you can respond from a script instead of reacting from emotion.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-difficult-parent" type="button">Copy</button><pre>Help me develop strategies for handling difficult parent situations.
+
+PARENT TYPES:
+Playing-Time Complainer: Empathize, redirect to development, give
+benchmarks
+Sideline Coach: Set expectations early, private conversation if it
+continues
+Conspiracy Theorist: Stay factual, invite to watch practice, document
+Helicopter or Over-Involved: Set boundaries, empower the player to
+communicate
+The Advocate (Helpful): Engage them, give roles, thank publicly
+
+CRISIS SITUATIONS:
+Parent threatens administration: Stay calm, document, involve AD
+proactively
+Parent confronts you after game: Schedule time tomorrow. Walk away if
+needed.
+Parent tries to get you fired: Document, communicate with admin, build
+allies.
+
+COMMUNICATION TEMPLATES:
+Response to playing time email
+Response to angry post-game email
+
+Help me prepare for: [Describe specific parent situations]</pre><template id="tpl-difficult-parent">Help me develop strategies for handling difficult parent situations.
+
+PARENT TYPES:
+Playing-Time Complainer: Empathize, redirect to development, give
+benchmarks
+Sideline Coach: Set expectations early, private conversation if it
+continues
+Conspiracy Theorist: Stay factual, invite to watch practice, document
+Helicopter or Over-Involved: Set boundaries, empower the player to
+communicate
+The Advocate (Helpful): Engage them, give roles, thank publicly
+
+CRISIS SITUATIONS:
+Parent threatens administration: Stay calm, document, involve AD
+proactively
+Parent confronts you after game: Schedule time tomorrow. Walk away if
+needed.
+Parent tries to get you fired: Document, communicate with admin, build
+allies.
+
+COMMUNICATION TEMPLATES:
+Response to playing time email
+Response to angry post-game email
+
+Help me prepare for: [Describe specific parent situations]</template></div><h3>What Good Output Looks Like</h3><div class="good">Specific strategies for each parent type plus drafted email templates for the most common messages. The templates should sound like a coach, not a lawyer.</div><h3>How to Iterate</h3><p><b>If templates are too cold:</b> &ldquo;Rewrite these to sound human. Firm, but warm. Like a coach who cares about the kid.&rdquo;</p><p><b>If you want a specific email:</b> &ldquo;Now help me draft a response to this exact parent email: [paste it].&rdquo;</p><p><b>If you need crisis prep:</b> &ldquo;Walk me through what to do in the first 24 hours if a parent files a formal complaint with my AD.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Document every parent interaction that has any tension in it. Date, what was said, what you said. Email yourself a recap. When the parent escalates (and they will), the documentation protects you with administration.</div></article><article class="prompt" id="prompt-injury-response" data-search="injury response and return-to-play communication handle the injury moment, the family conversation, and the comeback without overstepping. an injury tests everything at once: your composure in the moment, your communication with a scared family, and your patience during the return. coaches get in trouble by playing doctor, going quiet, or rushing a kid back. your job isn&#x27;t medical. it&#x27;s communication, coordination, and keeping the injured player connected to the team. help me build a plan for handling player injuries, from the moment it
+happens through return to play.
+
+the moment: what i do on the court, what i say to the team, who calls
+the parents and what we say (facts only, no diagnosis, next steps)
+
+the first 48 hours: check-in message to the player, communication with
+parents and the athletic trainer, what i tell the team, what i post or
+do not post publicly
+
+during recovery: keeping the player involved (roles at practice and
+games, film work, stat tracking), adjusting the rotation without
+pretending nothing happened
+
+return to play: deferring completely to medical clearance, managing the
+player who wants to rush back, managing the parent who is either pushing
+or terrified, easing minutes back honestly
+
+boundaries: what is never my call as a coach. phrases to avoid so i
+never sound like i am practicing medicine or pressuring a return.
+
+my situation: [trainer access, past injury situations, current concerns]"><h2><span class="pnum">29.</span> Injury Response and Return-to-Play Communication <span class="new">NEW</span></h2><p class="usecase"><b>Use Case:</b> Handle the injury moment, the family conversation, and the comeback without overstepping.</p><h3>Why This Matters</h3><p>An injury tests everything at once: your composure in the moment, your communication with a scared family, and your patience during the return. Coaches get in trouble by playing doctor, going quiet, or rushing a kid back. Your job isn't medical. It's communication, coordination, and keeping the injured player connected to the team.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-injury-response" type="button">Copy</button><pre>Help me build a plan for handling player injuries, from the moment it
+happens through return to play.
+
+THE MOMENT: What I do on the court, what I say to the team, who calls
+the parents and what we say (facts only, no diagnosis, next steps)
+
+THE FIRST 48 HOURS: Check-in message to the player, communication with
+parents and the athletic trainer, what I tell the team, what I post or
+do not post publicly
+
+DURING RECOVERY: Keeping the player involved (roles at practice and
+games, film work, stat tracking), adjusting the rotation without
+pretending nothing happened
+
+RETURN TO PLAY: Deferring completely to medical clearance, managing the
+player who wants to rush back, managing the parent who is either pushing
+or terrified, easing minutes back honestly
+
+BOUNDARIES: What is never my call as a coach. Phrases to avoid so I
+never sound like I am practicing medicine or pressuring a return.
+
+My situation: [trainer access, past injury situations, current concerns]</pre><template id="tpl-injury-response">Help me build a plan for handling player injuries, from the moment it
+happens through return to play.
+
+THE MOMENT: What I do on the court, what I say to the team, who calls
+the parents and what we say (facts only, no diagnosis, next steps)
+
+THE FIRST 48 HOURS: Check-in message to the player, communication with
+parents and the athletic trainer, what I tell the team, what I post or
+do not post publicly
+
+DURING RECOVERY: Keeping the player involved (roles at practice and
+games, film work, stat tracking), adjusting the rotation without
+pretending nothing happened
+
+RETURN TO PLAY: Deferring completely to medical clearance, managing the
+player who wants to rush back, managing the parent who is either pushing
+or terrified, easing minutes back honestly
+
+BOUNDARIES: What is never my call as a coach. Phrases to avoid so I
+never sound like I am practicing medicine or pressuring a return.
+
+My situation: [trainer access, past injury situations, current concerns]</template></div><h3>What Good Output Looks Like</h3><div class="good">A step-by-step communication plan with actual message drafts for the parents and the team. The boundaries section should give you clean phrases like "That's a decision for the doctor and your family. My job is to have your spot ready when you're cleared."</div><h3>How to Iterate</h3><p><b>If a kid is hurt right now:</b> &ldquo;Player [name] just [injury] yesterday. Draft tonight's message to the parents and what I tell the team tomorrow.&rdquo;</p><p><b>If the parent is pushing an early return:</b> &ldquo;Give me the exact words for a parent who wants their kid playing before clearance.&rdquo;</p><p><b>If the player is struggling emotionally:</b> &ldquo;Now give me a plan for keeping an injured senior engaged when the season is moving on without them.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Text the injured kid on day 2, not just day 1. Everyone reaches out the day it happens. Almost nobody follows up 48 hours later when the fear and boredom actually set in. That second message is the one they remember.</div></article><section class="part" id="part-XII"><div class="kicker">PART XII</div><h2>STAFF MANAGEMENT</h2><p class="tagline">Build a coaching staff that multiplies your impact</p></section><article class="prompt" id="prompt-staff-management" data-search="building and managing your coaching staff get the most out of your assistant coaches. a great staff multiplies you. a bad staff divides you. most head coaches under-invest in staff alignment because it feels like the easy part. it&#x27;s not. help me build and manage my coaching staff effectively.
+
+staff structure: define roles for head coach, varsity assistants,
+jv head coach, freshman coach
+
+hiring: complementary skills, shared values, reliability, ego management
+red flags: want own show, undermine decisions, cannot keep confidence
+
+staff meetings:
+pre-season: align philosophy, define roles, communication expectations
+weekly: game review, practice planning, player updates, scouting
+
+delegation: what to delegate (scouting, practice segments, film
+breakdown)
+what not to delegate (lineup, discipline, parent meetings about playing
+time)
+
+disagreements: debate behind closed doors, disagree and commit publicly
+unified front: never disagree in front of players, same message at every
+level
+
+my current staff: [names, roles, strengths, concerns about each]
+staff dynamic: [how long together, any tension, who works well together]
+biggest staff challenge right now: [communication, alignment, effort, ego]
+what i need most from an assistant: [what gap am i trying to fill]"><h2><span class="pnum">30.</span> Building and Managing Your Coaching Staff</h2><p class="usecase"><b>Use Case:</b> Get the most out of your assistant coaches.</p><h3>Why This Matters</h3><p>A great staff multiplies you. A bad staff divides you. Most head coaches under-invest in staff alignment because it feels like the easy part. It's not.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-staff-management" type="button">Copy</button><pre>Help me build and manage my coaching staff effectively.
+
+STAFF STRUCTURE: Define roles for Head Coach, Varsity Assistants,
+JV Head Coach, Freshman Coach
+
+HIRING: Complementary skills, shared values, reliability, ego management
+Red flags: Want own show, undermine decisions, cannot keep confidence
+
+STAFF MEETINGS:
+Pre-season: Align philosophy, define roles, communication expectations
+Weekly: Game review, practice planning, player updates, scouting
+
+DELEGATION: What to delegate (scouting, practice segments, film
+breakdown)
+What NOT to delegate (lineup, discipline, parent meetings about playing
+time)
+
+DISAGREEMENTS: Debate behind closed doors, disagree and commit publicly
+UNIFIED FRONT: Never disagree in front of players, same message at every
+level
+
+My current staff: [names, roles, strengths, concerns about each]
+Staff dynamic: [how long together, any tension, who works well together]
+Biggest staff challenge right now: [communication, alignment, effort, ego]
+What I need most from an assistant: [what gap am I trying to fill]</pre><template id="tpl-staff-management">Help me build and manage my coaching staff effectively.
+
+STAFF STRUCTURE: Define roles for Head Coach, Varsity Assistants,
+JV Head Coach, Freshman Coach
+
+HIRING: Complementary skills, shared values, reliability, ego management
+Red flags: Want own show, undermine decisions, cannot keep confidence
+
+STAFF MEETINGS:
+Pre-season: Align philosophy, define roles, communication expectations
+Weekly: Game review, practice planning, player updates, scouting
+
+DELEGATION: What to delegate (scouting, practice segments, film
+breakdown)
+What NOT to delegate (lineup, discipline, parent meetings about playing
+time)
+
+DISAGREEMENTS: Debate behind closed doors, disagree and commit publicly
+UNIFIED FRONT: Never disagree in front of players, same message at every
+level
+
+My current staff: [names, roles, strengths, concerns about each]
+Staff dynamic: [how long together, any tension, who works well together]
+Biggest staff challenge right now: [communication, alignment, effort, ego]
+What I need most from an assistant: [what gap am I trying to fill]</template></div><h3>What Good Output Looks Like</h3><div class="good">A staff management framework with specific role descriptions, meeting agendas, and rules for staff communication. The best output doesn't avoid the hard topics.</div><h3>How to Iterate</h3><p><b>If you want meeting agendas:</b> &ldquo;Now give me a sample agenda for our weekly 30-minute staff meeting.&rdquo;</p><p><b>If you need to address an issue:</b> &ldquo;Help me have a tough conversation with an assistant who [specific issue].&rdquo;</p><p><b>If you're hiring:</b> &ldquo;Now give me 10 interview questions for a varsity assistant that reveal real character.&rdquo;</p><div class="tip"><b>COACH TIP:</b> The single best investment is a 30-minute weekly staff meeting you protect like a game. Same time every week. The week you skip is the week alignment starts cracking.</div></article><article class="prompt" id="prompt-program-alignment" data-search="program alignment across levels create consistency from freshman to varsity. if your freshman team runs different terminology than varsity, your players spend three years unlearning what they were taught. the best varsity teams in the country are good because the freshman team prepared them. help me align our program across all levels.
+
+shared: same values, terminology, practice structure, behavioral standards
+differs by level: complexity, playing time distribution, competitive
+emphasis
+
+system by level:
+freshman: fundamentals, basketball iq, habits, love of the game
+jv: expanding skills, competition, preparing for varsity expectations
+varsity: complete system, competing for championships, leadership
+
+staff alignment: all-staff meetings, shared playbook, monthly cross-level
+meetings
+player movement: clear criteria, communication, trial period, return plan
+development tracking: skill assessments, physical testing, varsity
+readiness checklist
+
+help: [number of levels, current alignment issues, staff dynamics]"><h2><span class="pnum">31.</span> Program Alignment Across Levels</h2><p class="usecase"><b>Use Case:</b> Create consistency from freshman to varsity.</p><h3>Why This Matters</h3><p>If your freshman team runs different terminology than varsity, your players spend three years unlearning what they were taught. The best varsity teams in the country are good because the freshman team prepared them.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-program-alignment" type="button">Copy</button><pre>Help me align our program across all levels.
+
+SHARED: Same values, terminology, practice structure, behavioral standards
+DIFFERS BY LEVEL: Complexity, playing time distribution, competitive
+emphasis
+
+SYSTEM BY LEVEL:
+Freshman: Fundamentals, basketball IQ, habits, love of the game
+JV: Expanding skills, competition, preparing for varsity expectations
+Varsity: Complete system, competing for championships, leadership
+
+STAFF ALIGNMENT: All-staff meetings, shared playbook, monthly cross-level
+meetings
+PLAYER MOVEMENT: Clear criteria, communication, trial period, return plan
+DEVELOPMENT TRACKING: Skill assessments, physical testing, varsity
+readiness checklist
+
+Help: [Number of levels, current alignment issues, staff dynamics]</pre><template id="tpl-program-alignment">Help me align our program across all levels.
+
+SHARED: Same values, terminology, practice structure, behavioral standards
+DIFFERS BY LEVEL: Complexity, playing time distribution, competitive
+emphasis
+
+SYSTEM BY LEVEL:
+Freshman: Fundamentals, basketball IQ, habits, love of the game
+JV: Expanding skills, competition, preparing for varsity expectations
+Varsity: Complete system, competing for championships, leadership
+
+STAFF ALIGNMENT: All-staff meetings, shared playbook, monthly cross-level
+meetings
+PLAYER MOVEMENT: Clear criteria, communication, trial period, return plan
+DEVELOPMENT TRACKING: Skill assessments, physical testing, varsity
+readiness checklist
+
+Help: [Number of levels, current alignment issues, staff dynamics]</template></div><h3>What Good Output Looks Like</h3><div class="good">A framework that shows what stays the same across levels and what evolves. The output should include a varsity readiness checklist and clear criteria for moving players up or down.</div><h3>How to Iterate</h3><p><b>If you want a playbook spec:</b> &ldquo;Now create the outline for a shared playbook all three levels would use.&rdquo;</p><p><b>If you want a readiness checklist:</b> &ldquo;Now make me a one-page varsity readiness checklist for evaluating JV players.&rdquo;</p><p><b>If movement is fuzzy:</b> &ldquo;Help me write the criteria for moving a player up mid-season and the conversation I have with the player and family.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Hold one all-staff meeting per month. Every coach, every level. Same room, same conversation. The teams that walk into varsity ready aren't accidents. They were built three years earlier.</div></article><section class="part" id="part-XIII"><div class="kicker">PART XIII</div><h2>ADDITIONAL COACHING TOOLS</h2><p class="tagline">Evaluate, adapt, and build something that lasts</p></section><article class="prompt" id="prompt-fundraising" data-search="fundraising and booster club playbook raise the money your program needs without letting money run your program. every program needs money, and money is where coaches get burned. a booster club with no boundaries starts thinking donations buy playing time. a fundraiser with sloppy accounting becomes a headline. the goal is simple: raise what you need, document everything, and keep a bright line between the checkbook and the lineup. help me build a fundraising plan and booster club structure for my
+basketball program.
+
+the number: help me build a real budget first. uniforms, travel,
+tournament fees, equipment, camps. what does the season actually cost?
+
+fundraiser menu: rank ideas by effort vs. return for my situation
+(youth clinics run by players, shooting marathons, local business
+sponsorships, game night events, online campaigns). include who runs
+each and a realistic dollar estimate.
+
+booster club structure: roles, how money is handled and by whom
+(never just one person, never just me), how spending gets approved,
+and how everything gets reported to the school
+
+the bright lines: donations never touch playing time or roster
+decisions. how i say that out loud, early, and what i do the first
+time a big donor&#x27;s kid is unhappy about minutes.
+
+sponsorship pitch: a short template for asking local businesses,
+with what they get in return
+
+my situation: [school rules on fundraising, current booster setup,
+annual budget gap, community size]"><h2><span class="pnum">32.</span> Fundraising and Booster Club Playbook <span class="new">NEW</span></h2><p class="usecase"><b>Use Case:</b> Raise the money your program needs without letting money run your program.</p><h3>Why This Matters</h3><p>Every program needs money, and money is where coaches get burned. A booster club with no boundaries starts thinking donations buy playing time. A fundraiser with sloppy accounting becomes a headline. The goal is simple: raise what you need, document everything, and keep a bright line between the checkbook and the lineup.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-fundraising" type="button">Copy</button><pre>Help me build a fundraising plan and booster club structure for my
+basketball program.
+
+THE NUMBER: Help me build a real budget first. Uniforms, travel,
+tournament fees, equipment, camps. What does the season actually cost?
+
+FUNDRAISER MENU: Rank ideas by effort vs. return for my situation
+(youth clinics run by players, shooting marathons, local business
+sponsorships, game night events, online campaigns). Include who runs
+each and a realistic dollar estimate.
+
+BOOSTER CLUB STRUCTURE: Roles, how money is handled and by whom
+(never just one person, never just me), how spending gets approved,
+and how everything gets reported to the school
+
+THE BRIGHT LINES: Donations never touch playing time or roster
+decisions. How I say that out loud, early, and what I do the first
+time a big donor&#x27;s kid is unhappy about minutes.
+
+SPONSORSHIP PITCH: A short template for asking local businesses,
+with what they get in return
+
+My situation: [school rules on fundraising, current booster setup,
+annual budget gap, community size]</pre><template id="tpl-fundraising">Help me build a fundraising plan and booster club structure for my
+basketball program.
+
+THE NUMBER: Help me build a real budget first. Uniforms, travel,
+tournament fees, equipment, camps. What does the season actually cost?
+
+FUNDRAISER MENU: Rank ideas by effort vs. return for my situation
+(youth clinics run by players, shooting marathons, local business
+sponsorships, game night events, online campaigns). Include who runs
+each and a realistic dollar estimate.
+
+BOOSTER CLUB STRUCTURE: Roles, how money is handled and by whom
+(never just one person, never just me), how spending gets approved,
+and how everything gets reported to the school
+
+THE BRIGHT LINES: Donations never touch playing time or roster
+decisions. How I say that out loud, early, and what I do the first
+time a big donor&#x27;s kid is unhappy about minutes.
+
+SPONSORSHIP PITCH: A short template for asking local businesses,
+with what they get in return
+
+My situation: [school rules on fundraising, current booster setup,
+annual budget gap, community size]</template></div><h3>What Good Output Looks Like</h3><div class="good">A season budget, a ranked fundraiser list matched to your community size, and a booster structure with financial controls. The bright-lines section should give you the exact sentence you say at the booster kickoff meeting.</div><h3>How to Iterate</h3><p><b>If the ideas don't fit your town:</b> &ldquo;We're a small rural school. Filter this for a community of [size] with [number] local businesses.&rdquo;</p><p><b>If you need the pitch now:</b> &ldquo;Write the one-page sponsorship letter for [business type] with three sponsorship tiers.&rdquo;</p><p><b>If boosters are already a problem:</b> &ldquo;A booster parent is [behavior]. Give me the conversation to reset boundaries without losing the support.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Never let fundraising money pass through your personal account. Not once, not overnight, not "just to simplify." The coaches who lose their jobs over money almost never stole anything. They just couldn't prove they didn't.</div></article><article class="prompt" id="prompt-season-evaluation" data-search="end-of-season program evaluation honestly assess your season and build for next year. most coaches do informal end-of-season reviews and forget half of them by july. a real evaluation is honest, written, and includes the things you&#x27;d rather not look at. help me conduct a thorough end-of-season evaluation.
+
+team review: record vs. expectations, key games, improvement arc,
+offensive assessment, defensive assessment
+
+player evaluations: performance, growth, role fulfillment, attitude
+grade, off-season priorities, projected role next season
+
+culture assessment: did we live our values? was leadership effective?
+did every player feel valued?
+
+coaching self-evaluation: what i did well, where i fell short,
+biggest mistakes, game management, relationships, staff management
+
+player exit interviews:
+what did you enjoy most? what was hardest?
+what could i have done better as your coach?
+
+building for next year: returning talent, roles to fill, top 5 priorities
+
+reflect on: [biggest wins, biggest disappointments, what to change]"><h2><span class="pnum">33.</span> End-of-Season Program Evaluation</h2><p class="usecase"><b>Use Case:</b> Honestly assess your season and build for next year.</p><h3>Why This Matters</h3><p>Most coaches do informal end-of-season reviews and forget half of them by July. A real evaluation is honest, written, and includes the things you'd rather not look at.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-season-evaluation" type="button">Copy</button><pre>Help me conduct a thorough end-of-season evaluation.
+
+TEAM REVIEW: Record vs. expectations, key games, improvement arc,
+offensive assessment, defensive assessment
+
+PLAYER EVALUATIONS: Performance, growth, role fulfillment, attitude
+grade, off-season priorities, projected role next season
+
+CULTURE ASSESSMENT: Did we live our values? Was leadership effective?
+Did every player feel valued?
+
+COACHING SELF-EVALUATION: What I did well, where I fell short,
+biggest mistakes, game management, relationships, staff management
+
+PLAYER EXIT INTERVIEWS:
+What did you enjoy most? What was hardest?
+What could I have done better as your coach?
+
+BUILDING FOR NEXT YEAR: Returning talent, roles to fill, top 5 priorities
+
+Reflect on: [biggest wins, biggest disappointments, what to change]</pre><template id="tpl-season-evaluation">Help me conduct a thorough end-of-season evaluation.
+
+TEAM REVIEW: Record vs. expectations, key games, improvement arc,
+offensive assessment, defensive assessment
+
+PLAYER EVALUATIONS: Performance, growth, role fulfillment, attitude
+grade, off-season priorities, projected role next season
+
+CULTURE ASSESSMENT: Did we live our values? Was leadership effective?
+Did every player feel valued?
+
+COACHING SELF-EVALUATION: What I did well, where I fell short,
+biggest mistakes, game management, relationships, staff management
+
+PLAYER EXIT INTERVIEWS:
+What did you enjoy most? What was hardest?
+What could I have done better as your coach?
+
+BUILDING FOR NEXT YEAR: Returning talent, roles to fill, top 5 priorities
+
+Reflect on: [biggest wins, biggest disappointments, what to change]</template></div><h3>What Good Output Looks Like</h3><div class="good">A multi-section evaluation you'd actually keep on file. The best output forces you to be honest about coaching mistakes, not just team performance.</div><h3>How to Iterate</h3><p><b>If self-evaluation is too easy:</b> &ldquo;Be harder on me. What are 5 honest mistakes I likely made this season?&rdquo;</p><p><b>If you want exit interview questions:</b> &ldquo;Now give me 10 questions for exit interviews to get real feedback, not polite answers.&rdquo;</p><p><b>If you want a planning bridge:</b> &ldquo;Based on this evaluation, give me a one-page plan for the first 4 weeks of off-season.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Do exit interviews with every player, including seniors. Seniors will tell you the truth because they're done. Returning players will tell you what to fix. Both are gold.</div></article><article class="prompt" id="prompt-crisis-playbook" data-search="season crisis playbook navigate mid-season crises with composure. a losing streak. a key injury. chemistry breakdown. crises are inevitable. the teams that survive them have a coach who doesn&#x27;t improvise in the moment. help me prepare for and navigate crises during a season.
+
+losing streak (3+ losses): acknowledge, simplify, back to basics,
+create wins in practice, break streak mentality, individual check-ins
+
+key player injury: support player first, opportunity for others,
+adjust system, next-man-up, keep injured player involved
+
+chemistry breakdown: team meeting, individual meetings, bonding off
+court, revisit standards, address behaviors, make hard decisions if
+needed
+
+external pressure: communicate with admin, document, do not engage
+social media, lean on mentors, protect players from outside noise
+
+personal player issues: be human first, connect with school resources,
+adjust expectations, maintain confidentiality, check in regularly
+
+principles: stay calm, communicate more, simplify everything,
+focus on effort and attitude, maintain perspective
+
+help me prepare for: [current challenges or past crises]"><h2><span class="pnum">34.</span> Season Crisis Playbook</h2><p class="usecase"><b>Use Case:</b> Navigate mid-season crises with composure.</p><h3>Why This Matters</h3><p>A losing streak. A key injury. Chemistry breakdown. Crises are inevitable. The teams that survive them have a coach who doesn't improvise in the moment.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-crisis-playbook" type="button">Copy</button><pre>Help me prepare for and navigate crises during a season.
+
+LOSING STREAK (3+ losses): Acknowledge, simplify, back to basics,
+create wins in practice, break streak mentality, individual check-ins
+
+KEY PLAYER INJURY: Support player first, opportunity for others,
+adjust system, next-man-up, keep injured player involved
+
+CHEMISTRY BREAKDOWN: Team meeting, individual meetings, bonding off
+court, revisit standards, address behaviors, make hard decisions if
+needed
+
+EXTERNAL PRESSURE: Communicate with admin, document, do not engage
+social media, lean on mentors, protect players from outside noise
+
+PERSONAL PLAYER ISSUES: Be human first, connect with school resources,
+adjust expectations, maintain confidentiality, check in regularly
+
+PRINCIPLES: Stay calm, communicate more, simplify everything,
+focus on effort and attitude, maintain perspective
+
+Help me prepare for: [current challenges or past crises]</pre><template id="tpl-crisis-playbook">Help me prepare for and navigate crises during a season.
+
+LOSING STREAK (3+ losses): Acknowledge, simplify, back to basics,
+create wins in practice, break streak mentality, individual check-ins
+
+KEY PLAYER INJURY: Support player first, opportunity for others,
+adjust system, next-man-up, keep injured player involved
+
+CHEMISTRY BREAKDOWN: Team meeting, individual meetings, bonding off
+court, revisit standards, address behaviors, make hard decisions if
+needed
+
+EXTERNAL PRESSURE: Communicate with admin, document, do not engage
+social media, lean on mentors, protect players from outside noise
+
+PERSONAL PLAYER ISSUES: Be human first, connect with school resources,
+adjust expectations, maintain confidentiality, check in regularly
+
+PRINCIPLES: Stay calm, communicate more, simplify everything,
+focus on effort and attitude, maintain perspective
+
+Help me prepare for: [current challenges or past crises]</template></div><h3>What Good Output Looks Like</h3><div class="good">A scenario-by-scenario playbook with specific moves for each crisis type. The output should tell you what to do in the first 24 hours and what to do over the next two weeks.</div><h3>How to Iterate</h3><p><b>If you're in a crisis right now:</b> &ldquo;I'm dealing with [specific situation]. Walk me through what to do today, this week, and over the next month.&rdquo;</p><p><b>If you want communication scripts:</b> &ldquo;Now give me what I should say to the team in our meeting tomorrow about this crisis.&rdquo;</p><p><b>If you need admin coverage:</b> &ldquo;Now help me draft an email to my AD about the situation.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Communicate more, not less, when things go wrong. Coaches go quiet when they're stressed and the silence creates a vacuum that gets filled with rumor. Over-communicate.</div></article><article class="prompt" id="prompt-legacy" data-search="legacy and program building beyond wins build something that outlasts you and impacts lives. this is the most important prompt in the book. championships are great. the real measure of a coach is the impact you have on young people&#x27;s lives. the win column fades. the phone calls from former players ten years later don&#x27;t. help me think about program building beyond winning games.
+
+program identity:
+current reputation: [what people think now]
+desired reputation: [what you want them to think]
+gap: [what needs to change]
+
+alumni connection: stay connected, alumni events, former players
+mentoring
+community impact: service, youth clinics, feeder programs, community
+pride
+academic emphasis: gpa standards, study hall, celebrate academics,
+college preparation beyond basketball
+
+life skills through basketball: adversity, teamwork, feedback,
+competing with integrity, leadership, resilience, discipline
+
+measuring real success:
+how many players graduate?
+do former players come back to support the program?
+are players becoming good adults?
+would you want your own child in this program?
+
+sustainability: are you building a program or building around yourself?
+could it succeed if you left? are values institutional, not personal?
+
+reflect on: [what do you want former players to say in 20 years?]"><h2><span class="pnum">35.</span> Legacy and Program Building Beyond Wins</h2><p class="usecase"><b>Use Case:</b> Build something that outlasts you and impacts lives.</p><h3>Why This Matters</h3><p>This is the most important prompt in the book. Championships are great. The real measure of a coach is the impact you have on young people's lives. The win column fades. The phone calls from former players ten years later don't.</p><h3>The Prompt</h3><div class="promptbox"><button class="copybtn" data-target="tpl-legacy" type="button">Copy</button><pre>Help me think about program building beyond winning games.
+
+PROGRAM IDENTITY:
+Current reputation: [what people think now]
+Desired reputation: [what you want them to think]
+Gap: [what needs to change]
+
+ALUMNI CONNECTION: Stay connected, alumni events, former players
+mentoring
+COMMUNITY IMPACT: Service, youth clinics, feeder programs, community
+pride
+ACADEMIC EMPHASIS: GPA standards, study hall, celebrate academics,
+college preparation beyond basketball
+
+LIFE SKILLS THROUGH BASKETBALL: Adversity, teamwork, feedback,
+competing with integrity, leadership, resilience, discipline
+
+MEASURING REAL SUCCESS:
+How many players graduate?
+Do former players come back to support the program?
+Are players becoming good adults?
+Would you want your own child in this program?
+
+SUSTAINABILITY: Are you building a program or building around yourself?
+Could it succeed if you left? Are values institutional, not personal?
+
+Reflect on: [What do you want former players to say in 20 years?]</pre><template id="tpl-legacy">Help me think about program building beyond winning games.
+
+PROGRAM IDENTITY:
+Current reputation: [what people think now]
+Desired reputation: [what you want them to think]
+Gap: [what needs to change]
+
+ALUMNI CONNECTION: Stay connected, alumni events, former players
+mentoring
+COMMUNITY IMPACT: Service, youth clinics, feeder programs, community
+pride
+ACADEMIC EMPHASIS: GPA standards, study hall, celebrate academics,
+college preparation beyond basketball
+
+LIFE SKILLS THROUGH BASKETBALL: Adversity, teamwork, feedback,
+competing with integrity, leadership, resilience, discipline
+
+MEASURING REAL SUCCESS:
+How many players graduate?
+Do former players come back to support the program?
+Are players becoming good adults?
+Would you want your own child in this program?
+
+SUSTAINABILITY: Are you building a program or building around yourself?
+Could it succeed if you left? Are values institutional, not personal?
+
+Reflect on: [What do you want former players to say in 20 years?]</template></div><h3>What Good Output Looks Like</h3><div class="good">A long-form reflection that includes specific actions you can take this season to build the program you want. The output should challenge you on whether your program could survive without you.</div><h3>How to Iterate</h3><p><b>If you want action steps:</b> &ldquo;Turn this into 5 things I can start doing this season to build the long-term program.&rdquo;</p><p><b>If you want an alumni plan:</b> &ldquo;Now give me a 12-month plan for building real relationships with our program alumni.&rdquo;</p><p><b>If you want a community plan:</b> &ldquo;Help me design a youth clinic or feeder program that builds the brand and the talent pipeline.&rdquo;</p><div class="tip"><b>COACH TIP:</b> Ask yourself: would your program survive if you left tomorrow? If the answer is no, you're building around yourself, not building a program. The legacy work makes you irreplaceable in spirit and replaceable in role.</div></article>
+
+<section id="quick-ref">
+  <div class="kicker">BACK MATTER</div>
+  <h2>Quick Reference Card</h2>
+  <p>Don&rsquo;t have time to scan the whole book? Here&rsquo;s the lookup. Find the situation. Use the prompt.</p>
+  <div class="qr"><div class="qr-cat"><h4>BEFORE THE SEASON</h4><ul><li><a href="#prompt-core-philosophy">Define what you stand for as a coach <span class="arrow">&rarr;</span> <b>1</b></a></li><li><a href="#prompt-season-letter">Write your first team meeting letter <span class="arrow">&rarr;</span> <b>2</b></a></li><li><a href="#prompt-team-rules">Build team rules with players <span class="arrow">&rarr;</span> <b>3</b></a></li><li><a href="#prompt-tryouts-cuts">Run tryouts and make cuts <span class="arrow">&rarr;</span> <b>7</b></a></li><li><a href="#prompt-master-plan">Plan the whole season <span class="arrow">&rarr;</span> <b>8</b></a></li><li><a href="#prompt-parent-meeting">Run the parent meeting <span class="arrow">&rarr;</span> <b>10</b></a></li><li><a href="#prompt-ad-communication">Brief your AD before the season <span class="arrow">&rarr;</span> <b>11</b></a></li><li><a href="#prompt-staff-management">Build your coaching staff <span class="arrow">&rarr;</span> <b>30</b></a></li></ul></div><div class="qr-cat"><h4>BEFORE A GAME</h4><ul><li><a href="#prompt-scouting-report">Build a scouting report <span class="arrow">&rarr;</span> <b>13</b></a></li><li><a href="#prompt-game-day-checklist">Game day checklist <span class="arrow">&rarr;</span> <b>14</b></a></li><li><a href="#prompt-timeout-framework">Script your timeouts <span class="arrow">&rarr;</span> <b>15</b></a></li><li><a href="#prompt-pre-game-mental">Pre-game mental routine for players <span class="arrow">&rarr;</span> <b>23</b></a></li></ul></div><div class="qr-cat"><h4>DURING OR RIGHT AFTER A GAME</h4><ul><li><a href="#prompt-halftime">Halftime structure <span class="arrow">&rarr;</span> <b>16</b></a></li><li><a href="#prompt-post-game">Post-game response (any scenario) <span class="arrow">&rarr;</span> <b>17</b></a></li></ul></div><div class="qr-cat"><h4>WEEKLY DURING THE SEASON</h4><ul><li><a href="#prompt-practice-planning">Practice plan <span class="arrow">&rarr;</span> <b>9</b></a></li><li><a href="#prompt-film-review">Film review session <span class="arrow">&rarr;</span> <b>18</b></a></li><li><a href="#prompt-mental-toughness">In-game mental toughness drills <span class="arrow">&rarr;</span> <b>24</b></a></li></ul></div><div class="qr-cat"><h4>WHEN A PROBLEM HITS</h4><ul><li><a href="#prompt-tough-conversation">Tough conversation with a player <span class="arrow">&rarr;</span> <b>5</b></a></li><li><a href="#prompt-difficult-player">Difficult player personality <span class="arrow">&rarr;</span> <b>27</b></a></li><li><a href="#prompt-difficult-parent">Difficult parent situation <span class="arrow">&rarr;</span> <b>28</b></a></li><li><a href="#prompt-injury-response">Player gets injured <span class="arrow">&rarr;</span> <b>29</b></a></li><li><a href="#prompt-crisis-playbook">Crisis (losing streak, chemistry) <span class="arrow">&rarr;</span> <b>34</b></a></li></ul></div><div class="qr-cat"><h4>PLAYER DEVELOPMENT</h4><ul><li><a href="#prompt-development-plan">Individual development plans <span class="arrow">&rarr;</span> <b>4</b></a></li><li><a href="#prompt-mid-season-check-in">Mid-season player check-ins <span class="arrow">&rarr;</span> <b>6</b></a></li><li><a href="#prompt-recruiting">College recruiting communication <span class="arrow">&rarr;</span> <b>12</b></a></li><li><a href="#prompt-captains">Captain and leadership structure <span class="arrow">&rarr;</span> <b>22</b></a></li><li><a href="#prompt-media-skills">Media and interview skills <span class="arrow">&rarr;</span> <b>26</b></a></li></ul></div><div class="qr-cat"><h4>CULTURE AND BUILDING</h4><ul><li><a href="#prompt-team-bonding">Team bonding ideas <span class="arrow">&rarr;</span> <b>21</b></a></li><li><a href="#prompt-social-media">Social media strategy <span class="arrow">&rarr;</span> <b>25</b></a></li><li><a href="#prompt-program-alignment">Program alignment across levels <span class="arrow">&rarr;</span> <b>31</b></a></li><li><a href="#prompt-fundraising">Fundraising and boosters <span class="arrow">&rarr;</span> <b>32</b></a></li></ul></div><div class="qr-cat"><h4>END OF SEASON AND OFF-SEASON</h4><ul><li><a href="#prompt-off-season-plan">Off-season development plan <span class="arrow">&rarr;</span> <b>19</b></a></li><li><a href="#prompt-summer-strategy">Summer camp guidance <span class="arrow">&rarr;</span> <b>20</b></a></li><li><a href="#prompt-season-evaluation">End-of-season evaluation <span class="arrow">&rarr;</span> <b>33</b></a></li><li><a href="#prompt-legacy">Long-term legacy thinking <span class="arrow">&rarr;</span> <b>35</b></a></li></ul></div></div>
+</section>
+
+<section class="closing" id="closing">
+  <h2>READY TO PUT THIS TO WORK?</h2>
+  <p>You don't need more ideas.</p><p>You need a system to organize the ones you already have.</p><div class="gap"></div><p>Start with Prompt 1. Fill in every bracket. Press send.</p><p>Refine until it sounds like you.</p><div class="gap"></div><p>Clarity builds confidence. Confidence builds leadership.</p><p>Most coaches react. Organized coaches anticipate.</p>
+  <div class="big">The AI organizes. You coach.</div>
+</section>
+
+<footer>
+  <p><a href="https://kerrykeating.com">www.kerrykeating.com</a> &nbsp;·&nbsp; <a href="https://k2layup.com">www.k2layup.com</a></p>
+  <p>© 2026 Row9 LLC. All rights reserved. Licensed for personal use by the purchaser.</p>
+</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('tcc-theme'); } catch (e) {}
+  if (saved) { root.setAttribute('data-theme', saved); }
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    root.setAttribute('data-theme', 'dark');
+  }
+  document.getElementById('theme').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('tcc-theme', next); } catch (e) {}
+  });
+
+  document.getElementById('menu').addEventListener('click', function () {
+    document.getElementById('nav').classList.toggle('open');
+  });
+  document.getElementById('nav').addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') this.classList.remove('open');
+  });
+
+  var prompts = Array.prototype.slice.call(document.querySelectorAll('article.prompt'));
+  var parts = Array.prototype.slice.call(document.querySelectorAll('section.part'));
+  var fronts = Array.prototype.slice.call(document.querySelectorAll('section.front'));
+  var count = document.getElementById('count');
+  document.getElementById('search').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    if (!q) {
+      prompts.concat(parts, fronts).forEach(function (el) { el.classList.remove('hidden'); });
+      count.textContent = '';
+      return;
+    }
+    var shown = 0;
+    fronts.forEach(function (el) { el.classList.add('hidden'); });
+    prompts.forEach(function (el) {
+      var hit = el.getAttribute('data-search').indexOf(q) !== -1;
+      el.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    });
+    parts.forEach(function (el) { el.classList.add('hidden'); });
+    count.textContent = shown + ' of ' + prompts.length + ' prompts';
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.body.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.copybtn') : null;
+    if (!btn) return;
+    var tpl = document.getElementById(btn.getAttribute('data-target'));
+    var text = tpl ? tpl.innerHTML : '';
+    var div = document.createElement('div'); div.innerHTML = text;
+    text = div.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+    var old = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(function () { btn.textContent = old; }, 1400);
+  });
+})();
+</script>
+</body>
+</html>

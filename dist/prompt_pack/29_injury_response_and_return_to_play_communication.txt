@@ -1,0 +1,27 @@
+The Confident Coach v3.0 | Prompt 29: Injury Response and Return-to-Play Communication
+Use case: Handle the injury moment, the family conversation, and the comeback without overstepping.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me build a plan for handling player injuries, from the moment it
+happens through return to play.
+
+THE MOMENT: What I do on the court, what I say to the team, who calls
+the parents and what we say (facts only, no diagnosis, next steps)
+
+THE FIRST 48 HOURS: Check-in message to the player, communication with
+parents and the athletic trainer, what I tell the team, what I post or
+do not post publicly
+
+DURING RECOVERY: Keeping the player involved (roles at practice and
+games, film work, stat tracking), adjusting the rotation without
+pretending nothing happened
+
+RETURN TO PLAY: Deferring completely to medical clearance, managing the
+player who wants to rush back, managing the parent who is either pushing
+or terrified, easing minutes back honestly
+
+BOUNDARIES: What is never my call as a coach. Phrases to avoid so I
+never sound like I am practicing medicine or pressuring a return.
+
+My situation: [trainer access, past injury situations, current concerns]

@@ -1,0 +1,24 @@
+The Confident Coach v3.0 | Prompt 18: Film Review Session Framework
+Use case: Make film sessions productive, not just critical.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me structure film review sessions that improve without destroying
+confidence.
+
+STRUCTURE:
+Opening (5 min): Set tone, identify focus areas
+What We Did Well (10-15 min): 5-7 good clips, spread praise, explain WHY
+Areas to Improve (15-20 min): Show breakdowns, explain WHY not just WHO,
+ask players what they see, show the correct way after the mistake
+Finish Strong (5-10 min): Winning plays, connect to next opponent
+
+RULES: Use specific examples, show same player doing it wrong then right,
+ask questions, do not embarrass publicly, do not dwell without solutions
+
+INDIVIDUAL FILM: When 1-on-1 is better, critiquing without destroying
+confidence
+
+My team context: [age group, attention span, how they respond to film]
+Our film setup: [Hudl? projector? How much film access?]
+Players who need individual film sessions: [names, why, what to address]

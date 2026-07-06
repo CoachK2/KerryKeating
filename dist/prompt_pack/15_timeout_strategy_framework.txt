@@ -1,0 +1,25 @@
+The Confident Coach v3.0 | Prompt 15: Timeout Strategy Framework
+Use case: Maximize the impact of your 60-second timeouts.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me create a timeout framework so I am always intentional.
+
+TIMEOUT CATEGORIES:
+Momentum Timeout: stopping opponent run, reset energy
+Strategic Timeout: making adjustments, changing what is not working
+End of Quarter or Half: maximizing possession, execution, clock management
+Late Game: crunch time execution, trust, mental toughness
+
+TIMEOUT STRUCTURE (60 seconds):
+:00-:10 Players hydrate, catch breath, get to huddle
+:10-:30 Coach delivers main message (clear, concise)
+:30-:50 Tactical adjustments
+:50-:60 Final emphasis, energy boost, break
+
+KEYS: One main point. Be calm. Use player names. End with confidence.
+Help me script common timeout situations in advance.
+
+My timeout tendencies: [what I usually do well or poorly]
+Common game situations we face: [runs, late game, foul trouble, etc.]
+My team personality: [do they respond to fire or calm? leaders who speak up?]

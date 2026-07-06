@@ -1,0 +1,26 @@
+The Confident Coach v3.0 | Prompt 33: End-of-Season Program Evaluation
+Use case: Honestly assess your season and build for next year.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me conduct a thorough end-of-season evaluation.
+
+TEAM REVIEW: Record vs. expectations, key games, improvement arc,
+offensive assessment, defensive assessment
+
+PLAYER EVALUATIONS: Performance, growth, role fulfillment, attitude
+grade, off-season priorities, projected role next season
+
+CULTURE ASSESSMENT: Did we live our values? Was leadership effective?
+Did every player feel valued?
+
+COACHING SELF-EVALUATION: What I did well, where I fell short,
+biggest mistakes, game management, relationships, staff management
+
+PLAYER EXIT INTERVIEWS:
+What did you enjoy most? What was hardest?
+What could I have done better as your coach?
+
+BUILDING FOR NEXT YEAR: Returning talent, roles to fill, top 5 priorities
+
+Reflect on: [biggest wins, biggest disappointments, what to change]

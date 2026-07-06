@@ -1,0 +1,26 @@
+The Confident Coach v3.0 | Prompt 17: Post-Game Immediate Response Framework
+Use case: What to say right after the game.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me prepare post-game responses so I am intentional, not emotional.
+
+SCENARIO 1 - CONVINCING WIN:
+Acknowledge performance, credit preparation, perspective, avoid complacency
+
+SCENARIO 2 - CLOSE WIN:
+Acknowledge adversity, credit winning plays, learning opportunities
+
+SCENARIO 3 - CLOSE LOSS (heartbreaker):
+Acknowledge hurt, credit effort, perspective and growth, resilience message
+
+SCENARIO 4 - BAD LOSS:
+Honest but brief. We will talk more tomorrow. Everyone shares responsibility.
+
+PRINCIPLES: Keep it brief (2-5 min), read the room, model composure,
+always end with support, even when disappointed
+
+My emotional triggers after games: [what makes me say things I regret]
+My team this season: [maturity level, how they handle adversity]
+A past post-game moment I wish I handled differently: [describe if
+applicable]

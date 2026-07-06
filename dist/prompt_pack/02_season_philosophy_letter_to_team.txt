@@ -1,0 +1,30 @@
+The Confident Coach v3.0 | Prompt 2: Season Philosophy Letter to Team
+Use case: First team meeting. Set the tone, expectations, and culture for the year.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am writing a letter to my basketball team for our first meeting.
+I want to set the tone for our season.
+
+Help me write a letter that includes:
+
+WHO WE ARE: Our identity, what we will be known for, what makes us different
+
+WHAT I EXPECT:
+- Practice standards
+- Game day behavior
+- Academic and classroom expectations
+- How we treat each other
+
+WHAT YOU CAN EXPECT FROM ME:
+- How I will coach you
+- How I will support your growth
+- When I will be tough and when I will be supportive
+
+OUR GOALS: Team goals and individual goals
+
+THE CHALLENGE: End with a call to action. What are we committing to?
+
+My coaching style: [describe how you coach]
+Our team context: [returning players, strengths, areas to grow]
+Our program history: [where we have been, where we are going]

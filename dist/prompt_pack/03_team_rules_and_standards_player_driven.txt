@@ -1,0 +1,30 @@
+The Confident Coach v3.0 | Prompt 3: Team Rules and Standards (Player-Driven)
+Use case: Create team rules WITH players, not TO players.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I want my basketball team to create our own rules and standards together.
+This increases buy-in and ownership.
+
+Help me design a team meeting where we cover:
+
+DISCUSSION QUESTIONS:
+- What kind of team do we want to be?
+- What behaviors help us win? What behaviors hurt us?
+- How should we handle conflict?
+- What should consequences look like?
+
+CATEGORIES TO DEFINE:
+- Practice standards (effort, focus, communication)
+- Game day standards (warm-up, bench behavior, supporting teammates)
+- Off-court standards (academics, social media, representing the program)
+- Teammate standards (how we treat each other)
+
+ACCOUNTABILITY SYSTEM:
+- Who holds whom accountable?
+- What happens when standards are not met?
+- How do we course-correct without destroying trust?
+
+DOCUMENT IT: Create a Team Contract that every player signs.
+
+Our team context: [age level, returning players, past culture issues]

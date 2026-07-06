@@ -1,0 +1,27 @@
+The Confident Coach v3.0 | Prompt 34: Season Crisis Playbook
+Use case: Navigate mid-season crises with composure.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me prepare for and navigate crises during a season.
+
+LOSING STREAK (3+ losses): Acknowledge, simplify, back to basics,
+create wins in practice, break streak mentality, individual check-ins
+
+KEY PLAYER INJURY: Support player first, opportunity for others,
+adjust system, next-man-up, keep injured player involved
+
+CHEMISTRY BREAKDOWN: Team meeting, individual meetings, bonding off
+court, revisit standards, address behaviors, make hard decisions if
+needed
+
+EXTERNAL PRESSURE: Communicate with admin, document, do not engage
+social media, lean on mentors, protect players from outside noise
+
+PERSONAL PLAYER ISSUES: Be human first, connect with school resources,
+adjust expectations, maintain confidentiality, check in regularly
+
+PRINCIPLES: Stay calm, communicate more, simplify everything,
+focus on effort and attitude, maintain perspective
+
+Help me prepare for: [current challenges or past crises]

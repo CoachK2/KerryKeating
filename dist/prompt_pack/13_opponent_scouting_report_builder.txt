@@ -1,0 +1,18 @@
+The Confident Coach v3.0 | Prompt 13: Opponent Scouting Report Builder
+Use case: Prepare your team with a clear, actionable game plan.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am preparing to play [opponent] on [date].
+Help me create a clear, actionable scouting report.
+
+OPPONENT OVERVIEW: Record, offensive style, defensive style, best players
+THEIR STRENGTHS: What they do well, what makes them dangerous
+THEIR WEAKNESSES: What they struggle with, how others have beaten them
+KEYS TO THE GAME: 3-5 things we MUST do to win
+DEFENSIVE GAME PLAN: How we guard their best players, what sets to stop
+OFFENSIVE GAME PLAN: What we attack, which of our actions work best
+PERSONNEL MATCHUPS: Who guards whom? Where are the advantages?
+PRACTICE PREPARATION: What to work on, how to simulate their style
+
+What I know about opponent: [film notes, past games, intel]

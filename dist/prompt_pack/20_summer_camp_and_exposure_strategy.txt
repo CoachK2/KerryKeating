@@ -1,0 +1,26 @@
+The Confident Coach v3.0 | Prompt 20: Summer Camp and Exposure Strategy
+Use case: Help players maximize summer basketball.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me guide players and families on summer basketball.
+
+CAMP TYPES:
+Team Camps: bonding, competition (1-2 per summer)
+Skill Development Camps: individual improvement (1-2 per summer)
+College Showcase Camps: recruiting exposure (2-4 for serious prospects)
+
+AAU GUIDANCE: Choose the program carefully. Quality over quantity.
+Do not sacrifice high school relationships.
+
+BUILDING RECRUITING PROFILE: Highlight film, recruiting profile,
+camps at target schools, coach communication
+
+FAMILY COMMUNICATION: Realistic assessment, cost vs. benefit, avoiding
+burnout
+
+Players with college potential: [names, grades, realistic level]
+AAU situation in our area: [which programs, quality, relationship with them]
+Budget reality for our families: [Can most afford camps? need scholarships?]
+My biggest concern about summer basketball: [burnout, bad coaching, loyalty,
+etc.]

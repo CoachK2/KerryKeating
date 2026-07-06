@@ -1,0 +1,30 @@
+The Confident Coach v3.0 | Prompt 30: Building and Managing Your Coaching Staff
+Use case: Get the most out of your assistant coaches.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me build and manage my coaching staff effectively.
+
+STAFF STRUCTURE: Define roles for Head Coach, Varsity Assistants,
+JV Head Coach, Freshman Coach
+
+HIRING: Complementary skills, shared values, reliability, ego management
+Red flags: Want own show, undermine decisions, cannot keep confidence
+
+STAFF MEETINGS:
+Pre-season: Align philosophy, define roles, communication expectations
+Weekly: Game review, practice planning, player updates, scouting
+
+DELEGATION: What to delegate (scouting, practice segments, film
+breakdown)
+What NOT to delegate (lineup, discipline, parent meetings about playing
+time)
+
+DISAGREEMENTS: Debate behind closed doors, disagree and commit publicly
+UNIFIED FRONT: Never disagree in front of players, same message at every
+level
+
+My current staff: [names, roles, strengths, concerns about each]
+Staff dynamic: [how long together, any tension, who works well together]
+Biggest staff challenge right now: [communication, alignment, effort, ego]
+What I need most from an assistant: [what gap am I trying to fill]

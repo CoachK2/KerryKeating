@@ -1,0 +1,32 @@
+The Confident Coach v3.0 | Prompt 35: Legacy and Program Building Beyond Wins
+Use case: Build something that outlasts you and impacts lives.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me think about program building beyond winning games.
+
+PROGRAM IDENTITY:
+Current reputation: [what people think now]
+Desired reputation: [what you want them to think]
+Gap: [what needs to change]
+
+ALUMNI CONNECTION: Stay connected, alumni events, former players
+mentoring
+COMMUNITY IMPACT: Service, youth clinics, feeder programs, community
+pride
+ACADEMIC EMPHASIS: GPA standards, study hall, celebrate academics,
+college preparation beyond basketball
+
+LIFE SKILLS THROUGH BASKETBALL: Adversity, teamwork, feedback,
+competing with integrity, leadership, resilience, discipline
+
+MEASURING REAL SUCCESS:
+How many players graduate?
+Do former players come back to support the program?
+Are players becoming good adults?
+Would you want your own child in this program?
+
+SUSTAINABILITY: Are you building a program or building around yourself?
+Could it succeed if you left? Are values institutional, not personal?
+
+Reflect on: [What do you want former players to say in 20 years?]

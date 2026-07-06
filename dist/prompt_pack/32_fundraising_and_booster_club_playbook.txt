@@ -1,0 +1,29 @@
+The Confident Coach v3.0 | Prompt 32: Fundraising and Booster Club Playbook
+Use case: Raise the money your program needs without letting money run your program.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me build a fundraising plan and booster club structure for my
+basketball program.
+
+THE NUMBER: Help me build a real budget first. Uniforms, travel,
+tournament fees, equipment, camps. What does the season actually cost?
+
+FUNDRAISER MENU: Rank ideas by effort vs. return for my situation
+(youth clinics run by players, shooting marathons, local business
+sponsorships, game night events, online campaigns). Include who runs
+each and a realistic dollar estimate.
+
+BOOSTER CLUB STRUCTURE: Roles, how money is handled and by whom
+(never just one person, never just me), how spending gets approved,
+and how everything gets reported to the school
+
+THE BRIGHT LINES: Donations never touch playing time or roster
+decisions. How I say that out loud, early, and what I do the first
+time a big donor's kid is unhappy about minutes.
+
+SPONSORSHIP PITCH: A short template for asking local businesses,
+with what they get in return
+
+My situation: [school rules on fundraising, current booster setup,
+annual budget gap, community size]

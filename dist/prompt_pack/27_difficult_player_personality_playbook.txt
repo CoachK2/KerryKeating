@@ -1,0 +1,25 @@
+The Confident Coach v3.0 | Prompt 27: Difficult Player Personality Playbook
+Use case: Strategies for coaching challenging attitudes.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me develop strategies for coaching difficult player personalities.
+
+PERSONALITY TYPES TO ADDRESS:
+The Talented But Uncommitted: Incredible ability, inconsistent effort
+The Negative or Toxic Influence: Complains, eye-rolls, poisons attitudes
+The Parent-Influenced Player: Repeats parent complaints, entitled
+The Low-Confidence Player: Afraid of mistakes, shrinks in big moments
+The Ball-Hog or Selfish Player: Over-dribbles, forces bad shots
+The Team-First Kid Who Does Not Play Much: Great attitude, limited skill
+
+For each type, I need:
+- Signs and symptoms to recognize
+- Strategy for reaching them
+- What does NOT work
+
+UNIVERSAL PRINCIPLES: Every player needs to feel seen, heard, and valued.
+Relationships first, correction second. Consistent standards, flexible
+approach.
+
+Help me assess: [Describe specific players and behaviors]

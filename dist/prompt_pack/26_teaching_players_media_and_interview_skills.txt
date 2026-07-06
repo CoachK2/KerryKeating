@@ -1,0 +1,21 @@
+The Confident Coach v3.0 | Prompt 26: Teaching Players Media and Interview Skills
+Use case: Prepare players to represent themselves and the program.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me teach my players interview and public representation skills.
+
+INTERVIEW BASICS: Eye contact, speak clearly, credit teammates first,
+be humble in victory, gracious in defeat, keep answers short
+
+TEMPLATE ANSWERS:
+After Win: Our team played well. We prepared and executed our game plan.
+After Loss: Credit to opponent. We will learn and get back to work.
+
+WHAT TO AVOID: Calling out teammates or coaches, complaining about refs,
+guaranteeing wins, oversharing personal information
+
+SOCIAL MEDIA FOR RECRUITS: Your timeline is your resume,
+post highlights, training, academics, engage positively with programs
+
+Player context: [which players need this, maturity level, media interest]

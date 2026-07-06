@@ -1,0 +1,23 @@
+The Confident Coach v3.0 | Prompt 19: Off-Season Development Plan
+Use case: Structure a productive off-season for growth.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me create a comprehensive off-season plan.
+
+PHASE 1 - POST-SEASON BREAK (2-4 weeks): Rest, recovery, season evaluation
+PHASE 2 - SPRING (April-May): Skill workouts 2-3x/week, strength program,
+open gym (player-led), team bonding, leadership development
+PHASE 3 - SUMMER (June-July): Team workouts 3-4x/week, summer league,
+strength training, speed and agility, nutrition, college exposure events
+PHASE 4 - PRE-SEASON PREP (August): Increased intensity, chemistry,
+system installation, leadership structure, role clarity
+
+MEASURING PROGRESS: Pre and post testing, skill assessments, leadership
+growth
+
+My program resources: [gym access, weight room, budget, trainer availability]
+Number of returning players: [how many, what positions, who are future
+leaders]
+Biggest off-season priorities: [what we need most based on last season]
+Realistic commitment level: [how often can players realistically show up?]

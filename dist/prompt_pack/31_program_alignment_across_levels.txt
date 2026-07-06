@@ -1,0 +1,23 @@
+The Confident Coach v3.0 | Prompt 31: Program Alignment Across Levels
+Use case: Create consistency from freshman to varsity.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me align our program across all levels.
+
+SHARED: Same values, terminology, practice structure, behavioral standards
+DIFFERS BY LEVEL: Complexity, playing time distribution, competitive
+emphasis
+
+SYSTEM BY LEVEL:
+Freshman: Fundamentals, basketball IQ, habits, love of the game
+JV: Expanding skills, competition, preparing for varsity expectations
+Varsity: Complete system, competing for championships, leadership
+
+STAFF ALIGNMENT: All-staff meetings, shared playbook, monthly cross-level
+meetings
+PLAYER MOVEMENT: Clear criteria, communication, trial period, return plan
+DEVELOPMENT TRACKING: Skill assessments, physical testing, varsity
+readiness checklist
+
+Help: [Number of levels, current alignment issues, staff dynamics]

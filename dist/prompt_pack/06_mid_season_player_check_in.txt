@@ -1,0 +1,25 @@
+The Confident Coach v3.0 | Prompt 6: Mid-Season Player Check-In
+Use case: The 10-minute conversation that keeps every player bought in through the grind.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am doing mid-season check-ins with every player on my roster.
+Each conversation is about 10 minutes. I want players to leave feeling seen,
+clear on their role, and clear on what could change it.
+
+Help me build a check-in structure:
+
+OPEN: One question that gets them talking, not nodding
+ROLE CHECK: Here is your role right now and why it matters to the team
+PROGRESS: One thing they have clearly improved since day one
+PATH: The one or two specific things that would earn them more
+(minutes, touches, a bigger role)
+THEIR TURN: What do you need from me that you are not getting?
+CLOSE: One commitment from each of us before the next check-in
+
+Give me versions for three player types:
+- The starter who is comfortable and needs a push
+- The rotation player fighting for minutes
+- The bench player who barely plays and may be losing belief
+
+My roster context: [record, morale, players you are worried about]

@@ -1,0 +1,26 @@
+The Confident Coach v3.0 | Prompt 8: Pre-Season Master Plan
+Use case: Organize your entire season before first practice.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am planning our basketball season. Help me create a master plan.
+
+SEASON OVERVIEW:
+First practice: [date] | First game: [date]
+Key games or tournaments: [list dates]
+Break periods: [holidays, exams] | Playoffs: [date]
+
+Help me plan four phases:
+
+PHASE 1 - PRE-SEASON: Conditioning, fundamentals, system install,
+team building
+PHASE 2 - EARLY SEASON: Implementing system, building confidence,
+setting rotation
+PHASE 3 - MID-SEASON: Adjustments, maintaining energy, addressing
+weaknesses
+PHASE 4 - LATE SEASON AND PLAYOFFS: Peaking, championship mentality,
+clutch preparation
+
+YEAR-ROUND: Post-season evaluation, off-season development, summer training
+
+Our team context: [team, schedule difficulty, personnel, goals]

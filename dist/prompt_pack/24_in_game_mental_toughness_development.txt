@@ -1,0 +1,31 @@
+The Confident Coach v3.0 | Prompt 24: In-Game Mental Toughness Development
+Use case: Help players respond to adversity during games.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me teach my players mental toughness during games.
+
+ADVERSITY SCENARIOS:
+Player Makes Mistake: Quick acknowledgment, immediate reset, next play
+Bad Call by Official: Quick reaction OK, immediate refocus, channel into
+defense
+Opponent Goes on Run: Next possession mentality, trust system, controlled
+urgency
+Late Game Pressure: Embrace the moment, aggressive confidence, trust
+preparation
+
+MENTAL TOUGHNESS MANTRAS:
+Next play (most important phrase in basketball)
+Trust my work / I belong here / Pressure is a privilege
+
+BUILDING IN PRACTICE: Down 5 with 2 min drills, consecutive free throws,
+fatigue + execution drills, high stakes scrimmages
+
+INDIVIDUAL DIFFERENCES: Competitive (channel fire), even-keeled
+(find triggers), emotionally fragile (small wins, extra encouragement)
+
+Our biggest mental toughness challenge this season: [what breaks us down]
+Players who struggle most with adversity: [names, patterns]
+Players who are mentally tough (model for others): [names, what they do
+well]
+Pressure situations where we have crumbled before: [specific examples]

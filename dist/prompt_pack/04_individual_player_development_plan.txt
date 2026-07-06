@@ -1,0 +1,19 @@
+The Confident Coach v3.0 | Prompt 4: Individual Player Development Plan
+Use case: One-on-one conversations about each player's growth path.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am meeting with [player name] to discuss their development plan.
+I want this conversation to be honest, motivating, and actionable.
+
+Help me structure the conversation:
+
+CURRENT STATE: Strengths, growth areas, role on the team
+DEVELOPMENT GOALS: Skill goals, physical goals, mental and leadership goals
+THE PLAN: In-season focus, off-season work, resources available
+COLLEGE OR NEXT LEVEL: What do college coaches need to see? (if applicable)
+OBSTACLES: What might get in their way? How do we overcome them?
+CHECK-INS: How often will we revisit this plan?
+
+Player context:
+[Grade, position, strengths, weaknesses, attitude, goals]

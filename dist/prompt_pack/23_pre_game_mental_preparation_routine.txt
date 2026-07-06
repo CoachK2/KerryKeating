@@ -1,0 +1,27 @@
+The Confident Coach v3.0 | Prompt 23: Pre-Game Mental Preparation Routine
+Use case: Help players arrive mentally ready to compete.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me teach my players a pre-game mental preparation routine.
+
+ROUTINE (60-90 min before tip):
+Step 1 - Arrival: Personal zone-in time, physical preparation
+Step 2 - Team Warm-Up: Physical readiness + team connection
+Step 3 - Individual Prep: Shooting routine, visualization, self-talk
+Step 4 - Pre-Game Meeting: Keys, tactical reminders, motivation
+Step 5 - Tip-Off Ready: Loose, warm, focused, confident, aggressive
+
+MENTAL SKILLS TO TEACH:
+Visualization: See yourself making the play before you do it
+Self-Talk: Trust my shot, Make the read, I am ready for this
+Breathing: Deep breath routines, free throw rituals
+Focus Control: Control effort and attitude, let go of refs and outcome
+
+DIFFERENT PLAYER NEEDS: Too amped (calming), too relaxed (intensity),
+nervous (confidence)
+
+My team age and maturity level: [freshman, varsity, mix]
+Players who get too nervous before games: [names, what you have noticed]
+Players who do not take pre-game seriously enough: [names]
+Current pre-game routine: [what we do now, what is working]

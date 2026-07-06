@@ -1,0 +1,30 @@
+The Confident Coach v3.0 | Prompt 28: Difficult Parent Management Playbook
+Use case: Navigate the most common parent situations.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me develop strategies for handling difficult parent situations.
+
+PARENT TYPES:
+Playing-Time Complainer: Empathize, redirect to development, give
+benchmarks
+Sideline Coach: Set expectations early, private conversation if it
+continues
+Conspiracy Theorist: Stay factual, invite to watch practice, document
+Helicopter or Over-Involved: Set boundaries, empower the player to
+communicate
+The Advocate (Helpful): Engage them, give roles, thank publicly
+
+CRISIS SITUATIONS:
+Parent threatens administration: Stay calm, document, involve AD
+proactively
+Parent confronts you after game: Schedule time tomorrow. Walk away if
+needed.
+Parent tries to get you fired: Document, communicate with admin, build
+allies.
+
+COMMUNICATION TEMPLATES:
+Response to playing time email
+Response to angry post-game email
+
+Help me prepare for: [Describe specific parent situations]

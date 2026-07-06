@@ -1,0 +1,23 @@
+The Confident Coach v3.0 | Prompt 14: Game Day Preparation Checklist
+Use case: Stay organized and focused on game day.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Create a comprehensive game day checklist for me.
+
+PRE-GAME (Morning): Review scouting report, 3 keys, pre-game talk,
+confirm transportation, check roster and eligibility
+
+ARRIVAL (90 min before): Walk court, coordinate officials, set up bench
+
+TEAM ARRIVAL (60 min before): Uniforms ready, team meeting, warm-up,
+individual shooting, final pre-game meeting
+
+DURING GAME: Rotation plan, timeout script, halftime adjustments,
+assistant communication, bench management
+
+POST-GAME: Brief team talk, opponent interaction, equipment, schedule next
+
+THAT NIGHT: Review film, notes for practice, decompress
+
+Customize for: [Home vs. away, level of program]

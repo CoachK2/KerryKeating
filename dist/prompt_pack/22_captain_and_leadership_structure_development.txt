@@ -1,0 +1,27 @@
+The Confident Coach v3.0 | Prompt 22: Captain and Leadership Structure Development
+Use case: Empower player leaders to drive culture.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me develop a leadership structure that empowers players to lead.
+
+SELECTING CAPTAINS: Coach selection vs. team vote vs. combination?
+Criteria: character, work ethic, communication, accountability, respect
+
+RESPONSIBILITIES:
+Before Practice: Arrive early, set tone, check in with teammates
+During Practice: Model effort, vocal leadership, hold accountable
+During Games: Bench energy, communication, respond to adversity first
+Off-Court: Academic standard-bearer, plan activities, address conflicts
+
+CAPTAIN DEVELOPMENT: Regular meetings, leadership training, scenario
+practice
+
+LEADERSHIP TIERS:
+Captains (2-3): Overall leadership, coach collaboration
+Leadership Council (5-7): Support captains, class representatives
+
+My current captain candidates: [names, strengths, concerns about each]
+Past leadership issues: [Have captains struggled before? How?]
+My team dynamic: [Who do players naturally follow?]
+My leadership style as a coach: [hands-on, empower players, mix of both]

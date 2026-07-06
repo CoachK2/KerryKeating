@@ -1,0 +1,19 @@
+The Confident Coach v3.0 | Prompt 12: Recruiting Communication for College Coaches
+Use case: Helping players connect with college programs.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am helping [player name] communicate with college coaches.
+They are a [grade] [position] with [skills or stats].
+
+Help me coach them on:
+
+INITIAL EMAIL: Subject line, who they are, value proposition, film links,
+call to action
+FOLLOW-UP STRATEGY: When, what to say, how often is too often
+SOCIAL MEDIA: What coaches look for, what to post vs. avoid
+CAMP OR VISIT COMMUNICATION: Introductions, questions to ask, thank you
+notes
+KEEPING COACHES UPDATED: Season updates, academics, awards, schedule
+
+Player details: [level, realistic options, strengths, academics, personality]

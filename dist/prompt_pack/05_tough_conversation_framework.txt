@@ -1,0 +1,27 @@
+The Confident Coach v3.0 | Prompt 5: Tough Conversation Framework
+Use case: Addressing behavior, effort, or attitude issues.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I need to have a difficult conversation with [player] about [issue].
+I want to be direct but not destroy our relationship.
+
+Help me structure this conversation:
+
+PREPARE:
+- What specifically happened? (facts, not feelings)
+- Why does it matter? (impact on team, development, standards)
+- What do I want to happen next?
+
+THE CONVERSATION:
+- State the Facts: Here is what I observed...
+- Explain the Impact: Here is why it matters...
+- Ask Their Perspective: Help me understand your side
+- Set Clear Expectations: Here is what needs to change...
+- Offer Support: Here is how I will help you...
+- Consequences: If this continues...
+
+FOLLOW-UP: How will I know if it's improving? When do we check in?
+
+Situation details:
+[What happened, player history, what you have tried, what is at stake]

@@ -1,0 +1,30 @@
+The Confident Coach v3.0 | Prompt 7: Tryouts, Cuts, and Roster Decisions
+Use case: Run a fair tryout, pick the right roster, and handle the hardest conversation of the year.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am planning basketball tryouts and will have to make cuts.
+I want the process to be fair, documented, and defensible,
+and I want the cut conversations to be honest and humane.
+
+Help me build:
+
+EVALUATION CRITERIA: Skill, athleticism, basketball IQ, coachability,
+attitude, effort. How do I weight them for my program?
+
+TRYOUT STRUCTURE: [number] days, [number] players trying out,
+[number] roster spots. Drills and scrimmage formats that reveal the
+criteria above, plus a simple scoring sheet my assistants and I can use.
+
+THE BUBBLE: How to handle the last 2-3 spots. Tiebreakers.
+When to keep a younger player over a senior.
+
+THE CUT CONVERSATION: A short, honest, face-to-face script that:
+- Tells them the decision in the first two sentences
+- Gives one or two real reasons, not a list of everything wrong
+- Tells them specifically what to work on if they want to try again
+- Ends with genuine respect for trying out
+
+PARENT FOLLOW-UP: What I say when the parent emails or calls about the cut
+
+My program context: [levels, roster sizes, school expectations, past issues]

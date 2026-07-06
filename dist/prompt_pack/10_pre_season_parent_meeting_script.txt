@@ -1,0 +1,24 @@
+The Confident Coach v3.0 | Prompt 10: Pre-Season Parent Meeting Script
+Use case: Set expectations with parents to prevent issues all season.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am holding a pre-season meeting with basketball parents.
+Help me create a meeting agenda covering:
+
+WELCOME AND PHILOSOPHY: Who I am, what our program stands for
+EXPECTATIONS FOR PLAYERS: Attendance, academics, behavior, representation
+
+EXPECTATIONS FOR PARENTS:
+- 24-hour rule (wait 24 hours before contacting me after a game)
+- How to communicate concerns (email or meetings, NOT during or after games)
+- Playing time philosophy (earned, not given)
+
+PLAYING TIME - Address directly:
+How it is determined, how players can earn more, why I cannot discuss it
+publicly
+
+THE ASK: Trust the process, support all players, model good sportsmanship
+
+My coaching approach: [your style]
+Common parent issues to prevent: [past problems]

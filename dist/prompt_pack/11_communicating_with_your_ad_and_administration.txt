@@ -1,0 +1,26 @@
+The Confident Coach v3.0 | Prompt 11: Communicating with Your AD and Administration
+Use case: Build the administrative relationship you'll need before the day you need it.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I want to build a strong working relationship with my athletic director
+and school administration, and keep them informed all season.
+
+Help me create:
+
+SEASON KICKOFF BRIEF: A one-page pre-season summary for my AD covering
+my philosophy, team goals, key policies (playing time, communication,
+discipline), and what I will do when a parent escalates
+
+MONTHLY UPDATE TEMPLATE: A short email format covering record, player
+wins on and off the court, upcoming needs, and any brewing situations
+they should hear about from me first
+
+THE HEADS-UP EMAIL: A template for flagging a situation early
+(angry parent, discipline issue, injury) with facts, what I have done,
+and what I need from them
+
+ASKING FOR RESOURCES: How to make the case for [budget item, facility
+time, assistant stipend] with the program data that justifies it
+
+My situation: [school size, AD relationship today, past friction, goals]

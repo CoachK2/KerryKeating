@@ -1,0 +1,29 @@
+The Confident Coach v3.0 | Prompt 1: Core Philosophy Builder
+Use case: Define your non-negotiables and what you stand for as a coach.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am a basketball coach building my coaching philosophy.
+I want it to be clear, memorable, and guide every decision I make.
+
+Help me define:
+
+CORE VALUES (3-5 pillars):
+What matters most to me as a coach? For each value, define:
+- What it means in basketball terms
+- What it looks like in practice
+- What it looks like in games
+- How I measure it
+- How I reinforce it
+
+NON-NEGOTIABLES:
+What behaviors or attitudes will not be tolerated on my team?
+
+PROMISES TO PLAYERS:
+What can every player expect from me as their coach?
+
+MY COACHING IDENTITY:
+Complete this: My teams are known for...
+
+Current thoughts:
+[Share what you value, what frustrates you, what you want your legacy to be]

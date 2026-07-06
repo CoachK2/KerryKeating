@@ -1,0 +1,27 @@
+The Confident Coach v3.0 | Prompt 21: Team Bonding Activities Library
+Use case: Build genuine relationships beyond basketball.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me create team bonding activities that actually work.
+
+EARLY SEASON: Team dinners, escape rooms, community service, scavenger
+hunts
+IN-SEASON: Post-game meals, film nights, team breakfast, video game
+tournaments
+LEADERSHIP: Book study, observe other teams, plan activities, mentor
+younger players
+ADVERSITY: Tough workouts with reward, open conversation circles, guest
+speakers
+
+QUESTIONS FOR DEEPER CONNECTION:
+What is one thing people do not know about you?
+Who had the biggest impact on your basketball journey?
+What do you need from your teammates to be your best?
+
+PITFALLS: Do not force it, respect introverts, make it inclusive
+
+My team personality: [loud or quiet, tight-knit or cliques]
+Team size and makeup: [how many players, grade breakdown]
+Past bonding that worked: [anything that clicked before]
+Past bonding that flopped: [what felt forced or fell flat]

@@ -1,0 +1,23 @@
+The Confident Coach v3.0 | Prompt 16: Halftime Speech and Adjustment Framework
+Use case: Maximize your 10 to 15 minutes at halftime.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+Help me structure halftime effectively for any situation.
+
+HALFTIME STRUCTURE (15 minutes):
+Minutes 1-3: Initial break, water, settle in (do not ambush players)
+Minutes 4-8: Film or stats - what is working, what is hurting us
+Minutes 9-12: Adjustments - defensive changes, offensive changes, matchups
+Minutes 13-15: Motivation and send-off
+
+SITUATIONAL MESSAGES:
+If Winning: They will make a run. Here is how we respond. Stay aggressive.
+If Losing: We are right here. Win the first 4 minutes of this half.
+If Close: This is what we work for. We are built for this.
+
+PITFALLS: Talking too long, too many adjustments, killing confidence
+
+My halftime tendencies: [Do I talk too long? Get too emotional?]
+Our team right now: [where we are, recent results, morale]
+My biggest halftime challenge: [staying calm, prioritizing, motivating]

@@ -1,0 +1,24 @@
+The Confident Coach v3.0 | Prompt 25: Social Media and Program Brand Strategy
+Use case: Build your brand without creating liability.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I want to use social media to build our program brand.
+
+PLATFORM STRATEGY: Which platforms, the purpose of each, and who manages
+them
+
+CONTENT PILLARS: Player spotlights, behind-the-scenes, game recaps,
+community service, alumni features, recruiting exposure
+
+WHAT WE NEVER POST: Negative comments, embarrassing comparisons,
+out-of-context content, post-loss venting
+
+PLAYER GUIDELINES: The grandmother test, college coaches are watching,
+consequences, positive ways to build a personal brand
+
+HANDLING NEGATIVE ATTENTION: When to respond vs. ignore, protect players
+
+POST-GAME MEDIA: Interview handling, template answers for wins and losses
+
+Program context: [size, community interest, current presence, goals]

@@ -1,0 +1,24 @@
+The Confident Coach v3.0 | Prompt 9: Practice Planning Template
+Use case: Build efficient, purposeful practices.
+Fill in every [bracket], then paste the whole thing into ChatGPT, Claude, or Gemini.
+------------------------------------------------------------------------
+
+I am planning basketball practice for [date or phase of season].
+I want every minute to be purposeful.
+
+PRACTICE DETAILS:
+Duration: [time] | Season phase: [phase]
+Days until next game: [number] | Team needs: [what we need]
+
+Help me structure:
+
+WARM-UP (10-15 min): Dynamic stretching, skill work, energy setting
+SKILL DEVELOPMENT (20-30 min): Individual work, teaching emphasis
+TEAM CONCEPTS (20-30 min): Offensive focus, defensive focus, situations
+COMPETITIVE (15-25 min): Scrimmaging with emphasis and constraints
+CONDITIONING OR CULTURE (10-15 min): Finish strong, culture moment
+
+KEYS: Most important teaching point, energy level needed, who needs
+extra attention
+
+Current team state: [How is the team doing? What needs work?]
